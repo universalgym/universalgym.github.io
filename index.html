@@ -719,7 +719,7 @@ if(g0){GSEL=g0;try{localStorage.setItem('gym_g',g0)}catch(e){}apply(g0)}else{ren
 input,select,textarea{font-size:16px!important}
 html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 </style>
-<script>/* обновление: если новая версия не подтянулась (сеть/кэш), пробуем снова через 20 сек, до 6 раз */function ugTry(b){var k='gym_try',o=null;try{o=JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){}if(!o||o.b!==b)o={b:b,n:0,t:0};if(o.n>=6||Date.now()-o.t<20000)return false;o.n++;o.t=Date.now();try{sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}return true}var BUILD='20261129114000';(function(){var last=0;function chk(){var n=Date.now();if(n-last<30000)return;last=n;if(S&&S.cur&&S.cur.t0)return;try{fetch('version.json?t='+n,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b==BUILD)return;if(!ugTry(j.b))return;(function(u){if(window.ugSplashOn&&window.ugSplashOn()){window.addEventListener('ugsplashdone',function(){location.replace(u)},{once:true})}else location.replace(u)})(location.pathname+'?v='+j.b+'&r='+n)}).catch(function(){})}catch(e){}}
+<script>/* обновление: если новая версия не подтянулась (сеть/кэш), пробуем снова через 20 сек, до 6 раз */function ugTry(b){var k='gym_try',o=null;try{o=JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){}if(!o||o.b!==b)o={b:b,n:0,t:0};if(o.n>=6||Date.now()-o.t<20000)return false;o.n++;o.t=Date.now();try{sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}return true}var BUILD='20261129152500';(function(){var last=0;function chk(){var n=Date.now();if(n-last<30000)return;last=n;if(S&&S.cur&&S.cur.t0)return;try{fetch('version.json?t='+n,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b==BUILD)return;if(!ugTry(j.b))return;(function(u){if(window.ugSplashOn&&window.ugSplashOn()){window.addEventListener('ugsplashdone',function(){location.replace(u)},{once:true})}else location.replace(u)})(location.pathname+'?v='+j.b+'&r='+n)}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});setInterval(function(){if(document.hidden)return;var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;chk()},30000);/* проверка обновления каждые 30 сек (не во время тренировки и не пока человек что-то вписывает) */
 /* при запуске: сначала проверяем версию и только потом показываем экран — без мелькания старой версии */
 var de=document.documentElement,shown=false;function show(){if(shown)return;shown=true;de.style.visibility=''}
@@ -1231,6 +1231,24 @@ setTimeout(function(){check(false)},4000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&(L.until||L.prov||L.pv))check(false)});
 })();
 </script>
+<style id="ugMass">/* Набор массы (29.11.2026): гарантия, 3 000 ккал до 15:00, меню на неделю из простой еды */
+#fpan .mg{margin:2px 0 8px;padding:11px;border-radius:16px;text-align:center;background:linear-gradient(135deg,rgba(255,63,207,.22),rgba(39,232,255,.16));border:1.5px solid rgba(39,232,255,.6);box-shadow:0 0 14px rgba(39,232,255,.35)}
+#fpan .mg .t{font-size:17px;font-weight:800;line-height:1.25}
+#fpan .mg .s{font-size:12.5px;color:#d9c8f5;margin-top:3px}
+#fpan .mc{margin:0 0 8px;padding:9px 12px;border-radius:14px;background:rgba(255,63,207,.12);border:1.5px dashed #ff3fcf;font-size:13.5px;line-height:1.4;text-align:center}
+#fpan .mc .big{display:block;font-size:22px;font-weight:800;margin:1px 0 3px;text-shadow:0 0 10px #ff3fcf}
+#fpan .md{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 8px}
+#fpan .md button{padding:7px 0;border-radius:10px;border:1.5px solid rgba(39,232,255,.4);background:rgba(14,6,34,.55);color:#fff;font:700 13px/1 inherit;cursor:pointer}
+#fpan .md button.on{background:#ff3fcf;border-color:#ff3fcf;box-shadow:0 0 10px #ff3fcf}
+#fpan .ms{display:grid;gap:7px}
+#fpan .ms>div{padding:8px 11px;border-radius:14px;border:1.5px solid rgba(39,232,255,.45);background:rgba(14,6,34,.55)}
+#fpan .ms .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px}
+#fpan .ms .h b{font-size:14.5px}
+#fpan .ms .h span{font-size:13px;font-weight:800;color:#27e8ff;white-space:nowrap}
+#fpan .ms .r{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;line-height:1.45}
+#fpan .ms .r i{font-style:normal;color:var(--mut);font-size:12px;white-space:nowrap}
+#fpan .ma{margin-top:8px;padding:8px 11px;border-radius:14px;border:1px solid var(--line);font-size:13.5px;line-height:1.4}
+</style>
 <script>/* Питание: окно с двумя категориями «Набор массы» и «Диета» → расчёт — калории и БЖУ от веса из Настроек (Men/Woman) */
 (function(){
 var rb=document.getElementById('rbtn'),pan=document.getElementById('pan'),fp=document.getElementById('fpan');if(!rb||!pan||!fp)return;
@@ -1255,7 +1273,17 @@ var IC={mass:'<svg viewBox="0 0 377 1082" height="124" aria-hidden="true"><path 
 var NM={mass:'Набор массы',cut:'Диета'},SB={mass:'Калории и белок для роста мышц',cut:'Дефицит калорий без потери мышц'};
 function menu(){fp.innerHTML='<div class="fh"><b>Питание</b><button class="fcl" type="button">Закрыть</button></div><div class="fgrid">'+
  ['mass','cut'].map(function(m){return '<button type="button" class="ftile '+m+'" data-go="'+m+'"><i>'+IC[m]+'</i><b>'+NM[m]+'</b><span>'+SB[m]+'</span></button>'}).join('')+'</div>'}
+var WK=[[[["Хлеб 150 г (≈5 кусков)", 375], ["Масло сливочное 30 г", 224], ["Сыр 100 г", 360], ["Чай + 2 ч. л. сахара", 40]], [["Суп 300 г (1 тарелка)", 150], ["Говядина варёная 150 г", 381], ["Хлеб 190 г (≈6 кусков)", 475]], [["Макароны варёные 250 г", 280], ["Сосиски 4 шт", 532], ["Хлеб 60 г (≈2 куска)", 150], ["Чай + 2 ч. л. сахара", 40]]], [[["Блины 280 г (≈6 шт)", 644], ["Сметана 50 г", 103], ["Мёд 40 г", 131], ["Молоко 200 мл", 120]], [["Плов 380 г", 722], ["Хлеб 100 г (≈3 куска)", 250], ["Чай + 2 ч. л. сахара", 40]], [["Хлеб 150 г (≈5 кусков)", 375], ["Масло сливочное 30 г", 224], ["Колбаса варёная 130 г", 334], ["Чай + 2 ч. л. сахара", 40]]], [[["Яйца 3 шт", 259], ["Хлеб 170 г (≈6 кусков)", 425], ["Масло сливочное 35 г", 262], ["Чай + 2 ч. л. сахара", 40]], [["Хинкали 480 г (≈8 шт)", 845], ["Хлеб 50 г (≈2 куска)", 125], ["Чай + 2 ч. л. сахара", 40]], [["Творог 200 г", 318], ["Сметана 50 г", 103], ["Хлеб 130 г (≈4 куска)", 325], ["Масло сливочное 20 г", 150], ["Мёд 30 г", 98]]], [[["Хлеб 180 г (≈6 кусков)", 450], ["Масло сливочное 30 г", 224], ["Мёд 40 г", 131], ["Молоко 300 мл", 180]], [["Гречка варёная 250 г", 275], ["Курица варёная 200 г", 408], ["Хлеб 100 г (≈3 куска)", 250], ["Масло сливочное 10 г", 75]], [["Долма 350 г (≈10 шт)", 682], ["Хлеб 100 г (≈3 куска)", 250], ["Чай + 2 ч. л. сахара", 40]]], [[["Блины 230 г (≈5 шт)", 529], ["Творог 100 г", 159], ["Сметана 40 г", 82], ["Мёд 20 г", 66], ["Молоко 250 мл", 150]], [["Суп 300 г (1 тарелка)", 150], ["Курица варёная 150 г", 306], ["Хлеб 150 г (≈5 кусков)", 375], ["Масло сливочное 20 г", 150]], [["Пельмени 300 г (≈25 шт)", 750], ["Сметана 40 г", 82], ["Хлеб 50 г (≈2 куска)", 125], ["Чай + 2 ч. л. сахара", 40]]], [[["Яйца 3 шт", 259], ["Хлеб 180 г (≈6 кусков)", 450], ["Масло сливочное 30 г", 224], ["Чай + 2 ч. л. сахара", 40]], [["Картофельное пюре 250 г", 265], ["Котлеты 200 г", 440], ["Хлеб 120 г (≈4 куска)", 300]], [["Курзе 390 г (≈10 шт)", 897], ["Сметана 30 г", 62], ["Чай + 2 ч. л. сахара", 40]]], [[["Хлеб 150 г (≈5 кусков)", 375], ["Масло сливочное 30 г", 224], ["Сыр 60 г", 216], ["Халва 30 г", 155], ["Чай + 2 ч. л. сахара", 40]], [["Рис варёный 250 г", 290], ["Говядина варёная 160 г", 406], ["Хлеб 120 г (≈4 куска)", 300]], [["Хлеб 160 г (≈5 кусков)", 400], ["Масло сливочное 20 г", 150], ["Сушёное мясо 100 г", 280], ["Молоко 250 мл", 150]]]],DN=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],MT=[['Завтрак','8:00–9:00'],['Обед','12:00'],['Последний приём','до 15:00']],mday=(new Date().getDay()+6)%7;
+function massHtml(){var D=WK[mday];
+ return '<div class="mg"><div class="t">Гарантия набора мышечной массы</div><div class="s">Без химии и спортивных добавок — только обычная еда из магазина</div></div>'+
+ '<div class="mc">Условие — строгое соблюдение:<span class="big">3 000 ккал до 15:00</span>Три приёма примерно по 1 000 ккал. Последний — не позже 15:00.</div>'+
+ '<div class="md">'+DN.map(function(d,j){return '<button type="button" data-md="'+j+'"'+(j===mday?' class="on"':'')+'>'+d+'</button>'}).join('')+'</div>'+
+ '<div class="ms">'+D.map(function(m,j){var t=m.reduce(function(a,x){return a+x[1]},0);return '<div><div class="h"><b>'+MT[j][0]+' · '+MT[j][1]+'</b><span>'+fmt(t)+' ккал</span></div>'+m.map(function(x){return '<div class="r"><span>'+x[0]+'</span><i>'+x[1]+' ккал</i></div>'}).join('')+'</div>'}).join('')+'</div>'+
+ '<div class="ma"><b>После 15:00</b> — по желанию: хочешь — ешь, не хочешь — не ешь. Главное — 3 000 ккал до 15:00.</div>'+
+ '<div class="fn">Калории — по таблицам калорийности, примерно. Продукты можно менять на похожие.</div>'}
+fp.addEventListener('click',function(e){var b=e.target.closest('[data-md]');if(b){mday=+b.getAttribute('data-md');draw()}});
 function draw(){if(view==='menu'){menu();return}
+ if(mode==='mass'){fp.innerHTML='<div class="fh"><button class="fbk" type="button" aria-label="Назад">‹</button><b class="fhm mass">'+NM.mass+'</b><button class="fcl" type="button">Закрыть</button></div>'+massHtml();return}
  var p=wt(),k=p.k||(p.w?60:80),base=k*(p.w?30:33),kc,pr,fa;
  if(mode==='mass'){kc=base+(p.w?250:350);pr=k*(p.w?1.8:2);fa=k*1}else{kc=base-(p.w?350:450);pr=k*(p.w?2:2.2);fa=k*.8}
  var ca=Math.max(0,(kc-pr*4-fa*9)/4),wa=k*.035;
