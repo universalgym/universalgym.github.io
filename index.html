@@ -719,7 +719,7 @@ if(g0){GSEL=g0;try{localStorage.setItem('gym_g',g0)}catch(e){}apply(g0)}else{ren
 input,select,textarea{font-size:16px!important}
 html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 </style>
-<script>/* обновление: если новая версия не подтянулась (сеть/кэш), пробуем снова через 20 сек, до 6 раз */function ugTry(b){var k='gym_try',o=null;try{o=JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){}if(!o||o.b!==b)o={b:b,n:0,t:0};if(o.n>=6||Date.now()-o.t<20000)return false;o.n++;o.t=Date.now();try{sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}return true}var BUILD='20261129212500';(function(){var last=0;function chk(){var n=Date.now();if(n-last<30000)return;last=n;if(S&&S.cur&&S.cur.t0)return;try{fetch('version.json?t='+n,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b==BUILD)return;if(!ugTry(j.b))return;(function(u){if(window.ugSplashOn&&window.ugSplashOn()){window.addEventListener('ugsplashdone',function(){location.replace(u)},{once:true})}else location.replace(u)})(location.pathname+'?v='+j.b+'&r='+n)}).catch(function(){})}catch(e){}}
+<script>/* обновление: если новая версия не подтянулась (сеть/кэш), пробуем снова через 20 сек, до 6 раз */function ugTry(b){var k='gym_try',o=null;try{o=JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){}if(!o||o.b!==b)o={b:b,n:0,t:0};if(o.n>=6||Date.now()-o.t<20000)return false;o.n++;o.t=Date.now();try{sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}return true}var BUILD='20261129213000';(function(){var last=0;function chk(){var n=Date.now();if(n-last<30000)return;last=n;if(S&&S.cur&&S.cur.t0)return;try{fetch('version.json?t='+n,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.b||j.b==BUILD)return;if(!ugTry(j.b))return;(function(u){if(window.ugSplashOn&&window.ugSplashOn()){window.addEventListener('ugsplashdone',function(){location.replace(u)},{once:true})}else location.replace(u)})(location.pathname+'?v='+j.b+'&r='+n)}).catch(function(){})}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});setInterval(function(){if(document.hidden)return;var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;chk()},30000);/* проверка обновления каждые 30 сек (не во время тренировки и не пока человек что-то вписывает) */
 /* при запуске: сначала проверяем версию и только потом показываем экран — без мелькания старой версии */
 var de=document.documentElement,shown=false;function show(){if(shown)return;shown=true;de.style.visibility=''}
@@ -1390,8 +1390,14 @@ background:linear-gradient(135deg,rgba(255,63,207,.55),rgba(122,44,255,.55))!imp
 #col .top #fbtn::before{content:'';width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2v8a2 2 0 0 0 2 2v10M5 2v6M9 2v6M17 2c-2 2-3 4.5-3 8h3v12' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 #col .top #sbtn,#col .top #gear{width:38px!important;height:38px!important;min-width:38px;padding:0!important;border-radius:50%!important;flex:none}
 #col .top #sbtn{font-size:0!important;color:transparent!important;text-shadow:none!important;background:rgba(14,6,34,.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat!important}
-/* логотип прежнего размера (29.11.2026): на Duo и широких экранах не ужимается */@media (min-width:430px){#col .top .logo{flex:none!important}}
-@media (max-width:429px){#col .top #fbtn{height:36px!important;font-size:13px!important;padding:0 8px 0 7px!important;gap:4px}#col .top #fbtn::before{width:15px;height:15px}#col .top #gsw,#col .top #sbtn,#col .top #gear{width:34px!important;height:34px!important;min-width:34px}#col .top .hcol{gap:5px!important}}
+/* логотип прежнего размера (29.11.2026) */@media (min-width:430px){#col .top .logo{flex:none!important}}
+/* узкие экраны и Duo закрытый (справа место под часы/значки): кнопки в два ряда — «Питание» сверху, ♀ ⤴ ⚙ снизу */
+@media (max-width:599px){#col .top>div:has(.hcol){display:grid!important;grid-template-columns:repeat(3,auto);gap:6px!important;justify-items:center;align-items:center}
+#col .top .hcol{display:contents!important}
+#col .top #fbtn{grid-column:1/-1;grid-row:1;width:100%!important;justify-content:center;height:36px!important;font-size:14px!important;padding:0 10px!important}
+#col .top #gsw{grid-row:2;grid-column:1}#col .top #sbtn{grid-row:2;grid-column:2}#col .top #gear{grid-row:2;grid-column:3}
+#col .top #gsw,#col .top #sbtn,#col .top #gear{width:36px!important;height:36px!important;min-width:36px}}
+
 </style>
 </body>
 </html>
