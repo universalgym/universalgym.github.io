@@ -1,7 +1,7 @@
 /* Сервис-воркер: приложение открывается сразу из памяти телефона, даже при плохом интернете.
    Новая версия скачивается в фоне; проверка version.json всегда идёт через сеть. */
 var C='ug-v3';   /* sw 2026-11-24: + info.html, privacy.html; 2026-11-19: другие страницы (оферта) — напрямую из сети, приложение не трогают */
-var SHELL=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','oferta.html','info.html','privacy.html'];
+var SHELL=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','oferta.html','info.html','privacy.html','splash/intro.mp4','splash/intro.jpg'];   /* 30.11.2026: + видео-заставка, работает без интернета */
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(SHELL).catch(function(){})}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 function put(req,res){if(res&&res.ok&&res.type==='basic'){var cp=res.clone();caches.open(C).then(function(c){c.put(req,cp)})}return res}
@@ -17,10 +17,19 @@ if(r.mode==='navigate'){
   e.respondWith(caches.match(key).then(function(hit){
     var net=fetch(r).then(function(res){return put(key,res)}).catch(function(){return hit});
     if(hit){e.waitUntil(net);return hit}return net}));return}
+if(/\.mp4$/.test(u.pathname)){e.respondWith(vid(r,u));return}           /* видео-заставка — из памяти, по частям (iPhone просит видео кусками) */
 e.respondWith(caches.match(r).then(function(hit){                       /* картинки, иконки — из памяти */
   var net=fetch(r).then(function(res){return put(r,res)});
   if(hit){e.waitUntil(net.catch(function(){}));return hit}return net}));
 });
+
+/* видео: целиком храним в памяти, телефону отдаём нужный кусок (Range) — так видео играет и без интернета */
+function vid(r,u){var key=u.origin+u.pathname;return caches.open(C).then(function(c){return c.match(key).then(function(hit){
+ if(!hit)hit=fetch(key).then(function(res){if(res.ok&&res.status===200){c.put(key,res.clone())}return res});
+ return Promise.resolve(hit).then(function(res){var rg=r.headers.get('range');if(!rg||res.status!==200)return res;
+  return res.arrayBuffer().then(function(buf){var m=/bytes=(\d*)-(\d*)/.exec(rg)||[],n=buf.byteLength,a=m[1]?+m[1]:0,b=m[2]?Math.min(+m[2],n-1):n-1;
+   if(!m[1]&&m[2]){a=Math.max(0,n-(+m[2]));b=n-1}
+   return new Response(buf.slice(a,b+1),{status:206,statusText:'Partial Content',headers:{'Content-Type':'video/mp4','Content-Range':'bytes '+a+'-'+b+'/'+n,'Content-Length':String(b-a+1),'Accept-Ranges':'bytes'}})})})})})}
 
 /* приложение присылает список всех картинок — скачиваем в память те, которых ещё нет */
 self.addEventListener('message',function(e){var d=e.data;if(!d||d.t!=='pre'||!d.urls)return;
