@@ -1,67 +1,83 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0a0a0c"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Universal Gym"><title>Universal Gym</title><style>*{box-sizing:border-box;margin:0;padding:0}
-html{background:#0a0a0c;-webkit-text-size-adjust:100%}
-body{background:#0a0a0c;color:#fff;font:italic 800 15px/1.3 -apple-system,"SF Pro Display",system-ui,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top,0) 0 calc(env(safe-area-inset-bottom,0px) + 84px)}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0a0a0c"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Universal Gym"><title>Universal Gym</title><script>/* 07.12.2026: темы, как в UG Card (8 штук). [имя, фон, карточки, рамки, блоки, блоки2, текст, серый, светло-серый, группа]; выбор — «План» → «Тема», хранится в ug_app2.th */
+window.UGTH=[['Чёрная','#0a0a0c','#141418','#232329','#1c1c22','#26262d','#ffffff','#9799a8','#c9cad4','d'],
+['Графит','#16171b','#202228','#2e3038','#282a31','#32343c','#ffffff','#9da0ad','#cdd0d9','d'],
+['Шоколад','#15100c','#201914','#362a20','#2a2119','#352a20','#ffffff','#ab9d90','#d8cdc2','d'],
+['Сланец','#2b2e35','#363a43','#4a4f5a','#40444e','#4b505b','#ffffff','#b8bbc7','#dcdee6','m'],
+['Морская','#22393a','#2c4647','#3f5d5e','#355152','#405e5f','#ffffff','#a9c2c2','#d5e3e3','m'],
+['Светлая','#f2f2f5','#ffffff','#dcdce3','#ececf1','#e2e2e9','#17171b','#62646f','#3b3c45','l'],
+['Небесная','#dde8f4','#f2f7fc','#c3d4e8','#d2e1f0','#c4d5e9','#121a26','#58667a','#323f52','l'],
+['Розовая','#f6e4e8','#fdf3f5','#e8c9d1','#f0d9df','#e6c7cf','#241318','#735a61','#4a333a','l']];
+window.ugTheme=function(i){var t=UGTH[i]||UGTH[0],de=document.documentElement,r=de.style;['--bg','--card','--line','--sec','--sec2','--ink','--mut','--mut2'].forEach(function(v,k){r.setProperty(v,t[k+1])});r.setProperty('--inp',t[9]==='l'?t[1]:(i?t[1]:'#0d0d10'));de.classList.toggle('lt',t[9]==='l');r.colorScheme=t[9]==='l'?'light':'dark';var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t[1]};
+(function(){var i=0;try{i=+(JSON.parse(localStorage.getItem('ug_app2')||'{}').th||0)}catch(e){}ugTheme(i)})();</script>
+<style>:root{--bg:#0a0a0c;--card:#141418;--line:#232329;--sec:#1c1c22;--sec2:#26262d;--inp:#0d0d10;--ink:#fff;--mut:#9799a8;--mut2:#c9cad4}
+.thm{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1.6vw,9px)}
+.thc{display:block;width:100%;max-width:44px;aspect-ratio:1;justify-self:center;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);cursor:pointer}
+.thc.sel{outline:3px solid var(--ink);outline-offset:2px}
+.wc,.rf-ban,.rf-hero,.ugcb,#spl{--ink:#fff;--mut:#9799a8;--mut2:#c9cad4;color:#fff}</style>
+<style>*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:italic 800 15px/1.3 -apple-system,"SF Pro Display",system-ui,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top,0) 0 calc(env(safe-area-inset-bottom,0px) + 84px)}
 [data-a]{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px;max-width:640px;margin:0 auto}
 .top .wm{width:min(50vw,220px);height:auto}
-.ic{display:flex;gap:8px}.ic b{width:38px;height:38px;border-radius:50%;background:#1a1a1f;border:1px solid #2a2a31;display:grid;place-items:center;color:#c9cad4}.ic b svg{width:18px;height:18px}
+.ic{display:flex;gap:8px}.ic b{width:38px;height:38px;border-radius:50%;background:var(--sec);border:1px solid var(--sec2);display:grid;place-items:center;color:var(--mut2)}.ic b svg{width:18px;height:18px}
 #app{padding:4px 16px 20px;max-width:640px;margin:0 auto}
 .hero{position:relative;border-radius:22px;overflow:hidden;height:190px;margin-bottom:14px;background:#000 url(splash/intro.jpg) center 35%/cover}
 .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.05),rgba(0,0,0,.88))}
-.hero .t{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}.hero small{color:#9799a8;font-size:12px;letter-spacing:.6px;text-transform:uppercase}
+.hero .t{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}.hero small{color:var(--mut);font-size:12px;letter-spacing:.6px;text-transform:uppercase}
 .hero h2{font-size:25px;line-height:1.05;margin-top:4px}.hb{position:absolute;right:0;bottom:2px;color:#d4566e;font-size:13px}
-.stat{display:flex;gap:10px;margin-bottom:18px}.stat div{flex:1;background:#141418;border:1px solid #232329;border-radius:16px;padding:12px}
-.stat i{display:block;font-size:22px}.stat span{color:#9799a8;font-size:12px}
-h3{font-size:13px;color:#9799a8;letter-spacing:.8px;text-transform:uppercase;margin:4px 2px 10px}
-h4{font-size:13px;color:#9799a8;margin-bottom:10px}
+.stat{display:flex;gap:10px;margin-bottom:18px}.stat div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stat i{display:block;font-size:22px}.stat span{color:var(--mut);font-size:12px}
+h3{font-size:13px;color:var(--mut);letter-spacing:.8px;text-transform:uppercase;margin:4px 2px 10px}
+h4{font-size:13px;color:var(--mut);margin-bottom:10px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.tile{background:#141418;border:1px solid #232329;border-radius:18px;padding:14px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s}
 .tile:active,.go:active{transform:scale(.97)}
-.tile span{color:#9799a8;font-size:12px}.tile b{font-size:18px;line-height:1.1}
+.tile span{color:var(--mut);font-size:12px}.tile b{font-size:18px;line-height:1.1}
 .tile.on{background:#aa3a50;border-color:#d4566e}.tile.on span{color:#f3c9d2}
-.card{background:#141418;border:1px solid #232329;border-radius:22px;padding:16px;margin-bottom:14px}
-.seg{display:flex;background:#0d0d10;border-radius:14px;padding:4px;margin-bottom:12px;gap:2px}.seg b{flex:1;text-align:center;padding:10px 4px;border-radius:11px;color:#8c8d99;font-size:14px;white-space:nowrap}.seg b.on{background:#26262d;color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.seg{display:flex;background:var(--inp);border-radius:14px;padding:4px;margin-bottom:12px;gap:2px}.seg b{flex:1;text-align:center;padding:10px 4px;border-radius:11px;color:var(--mut);font-size:14px;white-space:nowrap}.seg b.on{background:var(--sec2);color:var(--ink)}
 .seg.sc{overflow-x:auto;scrollbar-width:none}.seg.sc b{flex:0 0 auto;padding:10px 14px}
 .seg.dw b{padding:10px 0;font-size:13px}.seg.dw b.on{background:#aa3a50}
-.card p,p.hint2{color:#a3a4b0;font-size:13px;line-height:1.4;margin-bottom:12px}
-.dchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.dchips b{background:#0d0d10;border:1px solid #26262d;border-radius:12px;padding:8px 10px;font-size:12px;color:#a3a4b0}.dchips b.on{border-color:#d4566e;color:#fff}
-.next{display:flex;justify-content:space-between;align-items:center;background:#0d0d10;border-radius:14px;padding:12px 14px;margin-bottom:14px}.next span{color:#9799a8;font-size:12px}
+.card p,p.hint2{color:var(--mut);font-size:13px;line-height:1.4;margin-bottom:12px}
+.dchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.dchips b{background:var(--inp);border:1px solid var(--sec2);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--mut)}.dchips b.on{border-color:#d4566e;color:var(--ink)}
+.next{display:flex;justify-content:space-between;align-items:center;background:var(--inp);border-radius:14px;padding:12px 14px;margin-bottom:14px}.next span{color:var(--mut);font-size:12px}
 .go{display:block;width:100%;text-align:center;background:#aa3a50;border:1px solid #d4566e;border-radius:16px;padding:16px;font-size:18px;color:#fff;transition:transform .12s}
-.go.ghost{background:#1c1c22;border-color:#2c2c33;font-size:16px;padding:14px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.row span{color:#9799a8;font-size:13px;text-align:right}
-.ex{display:flex;gap:12px;align-items:center;padding:12px 0 8px;border-top:1px solid #222228}.wl .ex:first-child{border-top:0}
+.go.ghost{background:var(--sec);border-color:var(--sec2);font-size:16px;padding:14px;color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.row span{color:var(--mut);font-size:13px;text-align:right}
+.ex{display:flex;gap:12px;align-items:center;padding:12px 0 8px;border-top:1px solid var(--sec)}.wl .ex:first-child{border-top:0}
 .ex img,.noimg{width:58px;height:58px;border-radius:14px;object-fit:cover;background:#222;flex:0 0 auto}
-.ex .n{flex:1;min-width:0}.ex .n b{display:block;font-size:15px}.ex .n span{color:#9799a8;font-size:12px}
-.ex .k{color:#9799a8;font-size:12px;text-align:right;max-width:34%}
-.sets{display:flex;gap:6px;margin:2px 0 8px 70px}.sets i{flex:1;min-width:0;text-align:center;background:#0d0d10;border:1px solid #26262d;border-radius:10px;padding:9px 0;font-size:14px;color:#fff;font-style:italic}
-.sets i em{color:#6d6e7a}.sets i small{font-size:11px;color:#f3c9d2}.sets i.ok{background:#aa3a50;border-color:#d4566e}
-.wtitle{font-size:26px;line-height:1.1;margin:2px 0 4px}.wsub{color:#9799a8;font-size:13px;margin-bottom:12px}.back{color:#d4566e}
-.run{display:flex;align-items:center;gap:12px;background:#141418;border:1px solid #232329;border-radius:18px;padding:10px 10px 10px 16px;margin-bottom:16px;position:sticky;top:6px;z-index:5}
-.run div{flex:1}.run span{color:#9799a8;font-size:12px;display:block}.run b#clk{font-size:24px}.run .go{width:auto;padding:12px 16px;font-size:15px}
+.ex .n{flex:1;min-width:0}.ex .n b{display:block;font-size:15px}.ex .n span{color:var(--mut);font-size:12px}
+.ex .k{color:var(--mut);font-size:12px;text-align:right;max-width:34%}
+.sets{display:flex;gap:6px;margin:2px 0 8px 70px}.sets i{flex:1;min-width:0;text-align:center;background:var(--inp);border:1px solid var(--sec2);border-radius:10px;padding:9px 0;font-size:14px;color:var(--ink);font-style:italic}
+.sets i em{color:var(--mut)}.sets i small{font-size:11px;color:#f3c9d2}.sets i.ok{background:#aa3a50;border-color:#d4566e}
+.wtitle{font-size:26px;line-height:1.1;margin:2px 0 4px}.wsub{color:var(--mut);font-size:13px;margin-bottom:12px}.back{color:#d4566e}
+.run{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 16px;margin-bottom:16px;position:sticky;top:6px;z-index:5}
+.run div{flex:1}.run span{color:var(--mut);font-size:12px;display:block}.run b#clk{font-size:24px}.run .go{width:auto;padding:12px 16px;font-size:15px}
 .jw summary{list-style:none;display:flex;justify-content:space-between;align-items:center}.jw summary::-webkit-details-marker{display:none}
-.jw summary b{display:block}.jw summary span{color:#9799a8;font-size:12px}.jw summary em{color:#9799a8;transition:transform .2s}.jw[open] summary em{transform:rotate(90deg)}
-.jr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #222228;font-size:13px}.jr em{color:#c9cad4;text-align:right}
+.jw summary b{display:block}.jw summary span{color:var(--mut);font-size:12px}.jw summary em{color:var(--mut);transition:transform .2s}.jw[open] summary em{transform:rotate(90deg)}
+.jr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--sec);font-size:13px}.jr em{color:var(--mut2);text-align:right}
 .jw .jr:first-of-type{margin-top:10px}.del{display:block;margin-top:12px;color:#d4566e;font-size:13px;text-align:center;padding:8px}
-.empty{color:#a3a4b0;text-align:center;padding:22px 16px}
+.empty{color:var(--mut);text-align:center;padding:22px 16px}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.ftile{background:#141418;border:1px solid #232329;border-radius:20px;padding:14px 10px;text-align:center;color:#c9cad4}.ftile svg{height:120px;width:auto;display:block;margin:0 auto 8px}
-.ftile b{display:block;color:#fff;font-size:18px}.ftile span{font-size:12px;color:#9799a8}.ftile.on{border-color:#d4566e;background:#1d1418}.ftile.on svg{color:#e7a3b1}
+.ftile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 10px;text-align:center;color:var(--mut2)}.ftile svg{height:120px;width:auto;display:block;margin:0 auto 8px}
+.ftile b{display:block;color:var(--ink);font-size:18px}.ftile span{font-size:12px;color:var(--mut)}.ftile.on{border-color:#d4566e;background:color-mix(in srgb,#aa3a50 16%,var(--card))}.ftile.on svg{color:#e7a3b1}
 .meal .row{margin-bottom:4px}.tot{font-size:16px}
-.own .orow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #222228}.own em{color:#9799a8;font-size:12px}.own .orow b{color:#d4566e;padding:4px 8px}
+.own .orow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--sec)}.own em{color:var(--mut);font-size:12px}.own .orow b{color:#d4566e;padding:4px 8px}
 .oadd{display:flex;gap:6px;margin:10px 0 12px}.oadd b{width:46px;display:grid;place-items:center;background:#aa3a50;border-radius:12px;font-size:22px}
-input{font:inherit;color:#fff;background:#0d0d10;border:1px solid #26262d;border-radius:12px;padding:11px 12px;width:100%;outline:none;font-size:16px}input:focus{border-color:#d4566e}
-.two{display:flex;gap:10px;margin-bottom:12px}.two label{flex:1;color:#9799a8;font-size:12px}.two input{margin-top:6px}
-.ver{color:#5f606b;font-size:12px;text-align:center;margin-top:8px}
-#tab{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;background:rgba(10,10,12,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid #1f1f25;padding:9px 0 calc(env(safe-area-inset-bottom,0px) + 8px)}
-#tab button{all:unset;display:flex;flex-direction:column;align-items:center;gap:3px;font:italic 800 11px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif;color:#77788a;padding:2px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#tab button.on{color:#fff}#tab button.on svg{color:#d4566e}#tab svg{width:23px;height:23px}
-#rest{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);z-index:60;display:flex;align-items:center;gap:12px;background:#1d1418;border:1px solid #d4566e;border-radius:16px;padding:12px 16px;transform:translateY(30px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s,opacity .25s,visibility .25s}
+input{font:inherit;color:var(--ink);background:var(--inp);border:1px solid var(--sec2);border-radius:12px;padding:11px 12px;width:100%;outline:none;font-size:16px}input:focus{border-color:#d4566e}
+.two{display:flex;gap:10px;margin-bottom:12px}.two label{flex:1;color:var(--mut);font-size:12px}.two input{margin-top:6px}
+.ver{color:var(--mut);font-size:12px;text-align:center;margin-top:8px}
+#tab{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--sec);padding:9px 0 calc(env(safe-area-inset-bottom,0px) + 8px)}
+#tab button{all:unset;display:flex;flex-direction:column;align-items:center;gap:3px;font:italic 800 11px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif;color:var(--mut);padding:2px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tab button.on{color:var(--ink)}#tab button.on svg{color:#d4566e}#tab svg{width:23px;height:23px}
+#rest{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);z-index:60;display:flex;align-items:center;gap:12px;background:color-mix(in srgb,#aa3a50 16%,var(--card));border:1px solid #d4566e;border-radius:16px;padding:12px 16px;transform:translateY(30px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s,opacity .25s,visibility .25s}
 #rest.on{transform:none;opacity:1;visibility:visible;pointer-events:auto}#rest span{color:#e7a3b1;font-size:13px}#rest b{flex:1;font-size:22px}#rest em{color:#d4566e;font-size:13px}
 #sheet{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .2s}
-#sheet.on{opacity:1;pointer-events:auto}#sheet .sh{width:100%;max-width:640px;margin:0 auto;background:#141418;border:1px solid #26262d;border-bottom:0;border-radius:22px 22px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 18px)}
-#sheet .row{margin-bottom:14px}#sheet .x{display:block;text-align:center;color:#9799a8;padding:12px 0 0;font-size:14px}
+#sheet.on{opacity:1;pointer-events:auto}#sheet .sh{width:100%;max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--sec2);border-bottom:0;border-radius:22px 22px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 18px)}
+#sheet .row{margin-bottom:14px}#sheet .x{display:block;text-align:center;color:var(--mut);padding:12px 0 0;font-size:14px}
 #zoom{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.85);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}#zoom.on{opacity:1;pointer-events:auto}#zoom img{max-width:88vw;max-height:70vh;border-radius:18px}
-#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translate(-50%,-150%);z-index:99;background:#26262d;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;transition:transform .25s;white-space:nowrap}#toast.on{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translate(-50%,-150%);z-index:99;background:var(--sec2);color:var(--ink);padding:10px 16px;border-radius:14px;font-size:14px;transition:transform .25s;white-space:nowrap}#toast.on{transform:translate(-50%,0)}
 #spl{position:fixed;inset:0;z-index:2147483600;background:#000 url(splash/intro.jpg) center/cover;transition:opacity .45s}#spl.out{opacity:0;pointer-events:none}
 #spl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #spl .sh{position:absolute;left:0;right:0;bottom:0;height:68%;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.3) 25%,rgba(0,0,0,.65) 50%,rgba(0,0,0,.9) 72%,#000 90%)}
@@ -78,58 +94,84 @@ input{font:inherit;color:#fff;background:#0d0d10;border:1px solid #26262d;border
 .seg b.gw.on{background:rgba(255,79,163,.14);box-shadow:inset 0 0 0 1px rgba(255,79,163,.5)}
 .seg b.gm.on .gi{text-shadow:0 0 6px #38b6ff,0 0 14px #38b6ff,0 0 26px rgba(56,182,255,.8)}
 .seg b.gw.on .gi{text-shadow:0 0 6px #ff4fa3,0 0 14px #ff4fa3,0 0 26px rgba(255,79,163,.8)}
-.note2{color:#a3a4b0;font-size:13px;line-height:1.4;background:#141418;border:1px solid #232329;border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.note2{color:var(--mut);font-size:13px;line-height:1.4;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px}
 /* ===== в духе Fitbod ===== */
 .ttl{font-size:28px;line-height:1.1;margin:4px 0 14px}
-.hh{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}.hh h2{font-size:22px}.more{width:34px;height:34px;border-radius:50%;background:#1a1a1f;border:1px solid #2a2a31;display:grid;place-items:center;color:#c9cad4;font-size:18px;line-height:0}
-.mut{color:#9799a8;font-size:13px}
+.hh{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}.hh h2{font-size:22px}.more{width:34px;height:34px;border-radius:50%;background:var(--sec);border:1px solid var(--sec2);display:grid;place-items:center;color:var(--mut2);font-size:18px;line-height:0}
+.mut{color:var(--mut);font-size:13px}
 .wk .wh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.wk .wh b{font-size:18px}
-.dots{width:22px;height:18px;background:radial-gradient(circle,#6d6e7a 1.4px,transparent 1.6px) 0 0/5px 5px;opacity:.9}
-.wk p{color:#c9cad4;font-size:14px}
-.m3{display:flex;gap:12px}.m3 div{flex:1}.m3 span{display:block;color:#9799a8;font-size:11px;letter-spacing:.6px;text-transform:uppercase}.m3 b{display:block;font-size:24px;margin:2px 0 6px}.m3 small{font-size:13px;color:#9799a8}
-.bar{display:block;height:5px;border-radius:3px;background:#26262d;overflow:hidden}.bar u{display:block;height:100%;background:#d4566e;border-radius:3px}
-.bar.segs{display:flex;gap:4px;background:none}.bar.segs u{flex:1;background:#26262d}.bar.segs u.on{background:#d4566e}
+.dots{width:22px;height:18px;background:radial-gradient(circle,var(--mut) 1.4px,transparent 1.6px) 0 0/5px 5px;opacity:.9}
+.wk p{color:var(--mut2);font-size:14px}
+.m3{display:flex;gap:12px}.m3 div{flex:1}.m3 span{display:block;color:var(--mut);font-size:11px;letter-spacing:.6px;text-transform:uppercase}.m3 b{display:block;font-size:24px;margin:2px 0 6px}.m3 small{font-size:13px;color:var(--mut)}
+.bar{display:block;height:5px;border-radius:3px;background:var(--sec2);overflow:hidden}.bar u{display:block;height:100%;background:#d4566e;border-radius:3px}
+.bar.segs{display:flex;gap:4px;background:none}.bar.segs u{flex:1;background:var(--sec2)}.bar.segs u.on{background:#d4566e}
 .car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.car::-webkit-scrollbar{display:none}
-.wc{position:relative;flex:0 0 72%;height:300px;border-radius:24px;overflow:hidden;background:#222 center 40%/cover no-repeat;scroll-snap-align:start;border:1px solid #232329}
+.wc{position:relative;flex:0 0 72%;height:300px;border-radius:24px;overflow:hidden;background:#222 center 40%/cover no-repeat;scroll-snap-align:start;border:1px solid var(--line)}
 .wc.big{flex-basis:86%}
 .wc:after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,.05) 35%,rgba(0,0,0,.9))}
 .wc .tag{position:absolute;left:14px;top:14px;z-index:1;background:#efe9e0;color:#111;font-style:italic;font-size:13px;padding:5px 10px;border-radius:8px}.wc .tag.gray{background:rgba(255,255,255,.18);color:#fff}
-.wc .wt{position:absolute;left:16px;right:54px;bottom:16px;z-index:1}.wc .wt b{display:block;font-size:24px;line-height:1.05}.wc .wt span{display:block;color:#c9cad4;font-size:13px;margin-top:4px}
+.wc .wt{position:absolute;left:16px;right:54px;bottom:16px;z-index:1}.wc .wt b{display:block;font-size:24px;line-height:1.05}.wc .wt span{display:block;color:var(--mut2);font-size:13px;margin-top:4px}
 .wc .arr{position:absolute;right:14px;bottom:16px;z-index:1;width:36px;height:36px;border-radius:50%;background:rgba(170,58,80,.9);display:grid;place-items:center;font-style:normal;font-size:22px}
-.note{background:#141418;border:1px solid #232329;border-left:3px solid #d4566e;border-radius:14px;padding:10px 12px;color:#c9cad4;font-size:13px;line-height:1.4;margin-bottom:12px}
-.g4{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;text-align:center}.g4 span{display:block;color:#9799a8;font-size:11px;letter-spacing:.6px;text-transform:uppercase}.g4 b{font-size:24px}.g4 small{font-size:13px;color:#9799a8}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.cal span{color:#77788a;font-size:12px}.cal i{font-style:italic;padding:8px 0;border-radius:10px;font-size:14px;color:#c9cad4}.cal i.on{background:#aa3a50;color:#fff}.cal i.td{box-shadow:inset 0 0 0 1px #d4566e}
+.note{background:var(--card);border:1px solid var(--line);border-left:3px solid #d4566e;border-radius:14px;padding:10px 12px;color:var(--mut2);font-size:13px;line-height:1.4;margin-bottom:12px}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;text-align:center}.g4 span{display:block;color:var(--mut);font-size:11px;letter-spacing:.6px;text-transform:uppercase}.g4 b{font-size:24px}.g4 small{font-size:13px;color:var(--mut)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.cal span{color:var(--mut);font-size:12px}.cal i{font-style:italic;padding:8px 0;border-radius:10px;font-size:14px;color:var(--mut2)}.cal i.on{background:#aa3a50;color:#fff}.cal i.td{box-shadow:inset 0 0 0 1px #d4566e}
 .top2{margin-bottom:6px}
-.lock{display:flex;gap:12px;align-items:center;color:#9799a8;font-size:14px}.lock b{font-size:28px}
-.big0{font-size:44px;line-height:1}.big0 small{font-size:15px;color:#9799a8}
-.fx{background-size:cover;background-position:right center}.rowb small{color:#c9cad4;font-size:13px}
-.spk{width:100%;height:70px;margin-top:8px}.sp0{color:#6d6e7a;font-size:12px;margin-top:10px}
+.lock{display:flex;gap:12px;align-items:center;color:var(--mut);font-size:14px}.lock b{font-size:28px}
+.big0{font-size:44px;line-height:1}.big0 small{font-size:15px;color:var(--mut)}
+.fx{background-size:cover;background-position:right center}.rowb small{color:var(--mut2);font-size:13px}
+.spk{width:100%;height:70px;margin-top:8px}.sp0{color:var(--mut);font-size:12px;margin-top:10px}
 .rc{display:flex;align-items:center;gap:10px;padding:9px 0}.rc span{width:76px;font-size:14px}.rc .bar{flex:1;height:8px}.rc b{width:44px;text-align:right;font-size:14px}
-.li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-top:1px solid #222228}.lst .li:first-child{border-top:0}.li span{font-size:15px}.li em{color:#9799a8;font-size:14px}
+.li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-top:1px solid var(--sec)}.lst .li:first-child{border-top:0}.li span{font-size:15px}.li em{color:var(--mut);font-size:14px}
 .li input{width:52%;text-align:right;padding:8px 10px}
-.li.hl{background:#141418;border:1px solid #232329;border-radius:18px;padding:16px;margin:12px 0}.li.hl em{color:#d4566e}
+.li.hl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.li.hl em{color:#d4566e}
 .lst{padding-top:4px;padding-bottom:4px}
-.stp{display:flex;align-items:center;gap:14px;color:#fff!important;font-size:17px!important}.stp b{width:34px;height:34px;border-radius:50%;background:#26262d;display:grid;place-items:center;font-size:20px}
+.stp{display:flex;align-items:center;gap:14px;color:var(--ink)!important;font-size:17px!important}.stp b{width:34px;height:34px;border-radius:50%;background:var(--sec2);display:grid;place-items:center;font-size:20px}
 #app h4{margin:14px 2px 8px}
-.pso{padding:14px 14px;border:1px solid #26262d;border-radius:16px;margin-bottom:8px;background:#0d0d10}.pso b{display:block;font-size:17px}.pso span{color:#9799a8;font-size:12px}.pso.on{border-color:#d4566e;background:#1d1418}
+.pso{padding:14px 14px;border:1px solid var(--sec2);border-radius:16px;margin-bottom:8px;background:var(--inp)}.pso b{display:block;font-size:17px}.pso span{color:var(--mut);font-size:12px}.pso.on{border-color:#d4566e;background:color-mix(in srgb,#aa3a50 16%,var(--card))}
 /* широкий экран (Duo раскрыт): меню справа вертикально, как в Fitbod */
 @media (min-width:560px){
  body{padding-right:84px;padding-bottom:20px}
- #tab{left:auto;right:12px;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;gap:6px;width:62px;padding:10px 0;border:1px solid #232329;border-radius:31px;background:rgba(20,20,24,.92)}
+ #tab{left:auto;right:12px;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;gap:6px;width:62px;padding:10px 0;border:1px solid var(--line);border-radius:31px;background:color-mix(in srgb,var(--card) 92%,transparent)}
  #tab button{padding:8px 0;width:100%}#tab button span{font-size:9px}
  .top{padding-right:96px}
  .wc{flex-basis:46%}.wc.big{flex-basis:62%}
  #rest{bottom:20px;right:96px}
 }
-.bkm{color:#9799a8;font-size:13px;text-align:center;margin-top:10px;min-height:16px}.two .go{flex:1;font-size:15px;padding:13px 6px}
+.bkm{color:var(--mut);font-size:13px;text-align:center;margin-top:10px;min-height:16px}.two .go{flex:1;font-size:15px;padding:13px 6px}
 .tg{border-top:0;padding:4px 0;align-items:flex-start}.tg span b{font-size:15px}.tg small{display:block;font-size:12px;line-height:1.35;margin-top:4px}
-.sw{flex:0 0 auto;width:50px;height:30px;border-radius:15px;background:#2a2a31;position:relative;transition:background .2s;margin-top:2px}.sw:after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw{flex:0 0 auto;width:50px;height:30px;border-radius:15px;background:var(--sec2);position:relative;transition:background .2s;margin-top:2px}.sw:after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
 .sw.on{background:#aa3a50}.sw.on:after{transform:translateX(20px)}
 .lnk{display:block;color:#d4566e;font-size:14px;margin-top:12px}
 .hh h2 small{font-size:14px;font-weight:800;margin-left:4px}
 .wc.done{filter:grayscale(1) brightness(.55);opacity:.85}.wc.done .tag{background:rgba(255,255,255,.25)}
 .car{scroll-padding-left:16px}
-</style><style id="ugcb">.ugcb{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:14px 0;padding:16px;min-height:150px;border-radius:22px;border:1px solid #232329;background:#050506 linear-gradient(90deg,rgba(5,5,6,.92) 0,rgba(5,5,6,.7) 42%,rgba(5,5,6,0) 72%),url(ugcard-gold.jpg) right center/cover;background:linear-gradient(90deg,rgba(5,5,6,.92) 0,rgba(5,5,6,.7) 42%,rgba(5,5,6,0) 72%),#050506 url(ugcard-gold.jpg) right center/cover;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}.ugct{display:flex;flex-direction:column;align-items:flex-start}.ugcs{font-size:11px;font-weight:800;font-style:italic;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#aa3a50;padding:4px 10px;border-radius:999px;margin-bottom:10px}.ugct img{width:120px;display:block;margin-bottom:8px;-webkit-touch-callout:none;pointer-events:none}.ugct p{margin:0;font-size:13px;font-weight:800;font-style:italic;color:#c9cad3;max-width:190px;line-height:1.3}.ugca{width:40px;height:40px;border-radius:20px;background:#aa3a50;display:grid;place-items:center;flex:none}</style></head><body><script>/* перенос данных со старого адреса chamsutdinov-bot.github.io/Universalgym */
+</style><style id="ugref">/* 07.12.2026: «Пригласи друга» — как в UG Card */
+.rf-ban{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:14px 0;min-height:118px;padding:14px;border-radius:22px;border:1px solid var(--line);background:#050506 url(ref/hero.jpg) right center/cover;color:#fff;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.rf-ban:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,6,.94) 0,rgba(5,5,6,.7) 50%,rgba(5,5,6,.1))}
+.rf-ban>*{position:relative}.rf-ban b{display:block;font-size:19px;color:#fff}.rf-ban span{display:block;font-size:12.5px;color:#c9c9d1;margin-top:4px;max-width:210px}
+#ref{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px calc(env(safe-area-inset-bottom,0px) + 16px);display:none}
+#ref.on{display:block}#ref .rft{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:20px}
+#ref .rfx{width:40px;height:40px;border-radius:20px;background:var(--sec);border:1px solid var(--sec2);display:grid;place-items:center;color:var(--ink);font-size:22px;cursor:pointer}
+#ref .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:12px 0}
+.rf-hero{position:relative;height:190px;border-radius:24px;overflow:hidden;background:#050506 url(ref/hero.jpg) center/cover;border:1px solid var(--line);color:#fff}
+.rf-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(5,5,6,.95))}
+.rf-hero div{position:absolute;left:16px;right:16px;bottom:12px;z-index:1}.rf-hero b{display:block;font-size:24px}.rf-hero span{font-size:13px;color:#c9c9d1}
+.rf-h{font-size:19px;margin:16px 0 8px}
+.rf-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rf-c{text-align:center;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px}
+.rf-c b{display:block;font-size:14px}.rf-c i{display:block;font-style:normal;font-size:12px;line-height:1.25;color:#fff;background:#aa3a50;border-radius:8px;padding:4px 2px;margin-top:8px}
+.rf-steps{display:flex;align-items:flex-start;justify-content:space-between;text-align:center}
+.rf-steps div{width:30%}.rf-steps img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.rf-steps span{display:block;font-size:11.5px;color:var(--mut2);margin-top:4px}.rf-steps b{color:var(--mut);padding-top:22px}
+.rf-bal{display:flex;justify-content:space-between;align-items:center}.rf-bal div span{font-size:12px;color:var(--mut)}.rf-bal div b{display:block;font-size:26px}
+.rf-out{padding:10px 14px;border-radius:14px;background:var(--sec);border:1px solid var(--sec2);color:var(--ink);cursor:pointer}
+.rf-st{display:flex;margin-top:12px}.rf-st div{flex:1;text-align:center}.rf-st b{display:block;font-size:20px}.rf-st span{font-size:11px;color:var(--mut)}
+#ref details{border-top:1px solid var(--line);padding:12px 0}#ref details:first-child{border-top:0}#ref summary{cursor:pointer;list-style:none}#ref summary::-webkit-details-marker{display:none}
+#ref details p{font-size:13px;color:var(--mut);padding-top:8px}
+.rf-bot{position:sticky;bottom:0;display:flex;gap:10px;padding-top:10px}.rf-bot .go{flex:1;margin:0}
+.rf-qr{width:56px;flex:0 0 56px;border-radius:16px;border:1px solid var(--line);background:var(--sec2);display:grid;place-items:center;cursor:pointer}
+.rf-qrw{display:grid;place-items:center;padding:6px 0 10px}</style>
+<style id="ugcb">.ugcb{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:14px 0;padding:16px;min-height:150px;border-radius:22px;border:1px solid var(--line);background:#050506 linear-gradient(90deg,rgba(5,5,6,.92) 0,rgba(5,5,6,.7) 42%,rgba(5,5,6,0) 72%),url(ugcard-gold.jpg) right center/cover;background:linear-gradient(90deg,rgba(5,5,6,.92) 0,rgba(5,5,6,.7) 42%,rgba(5,5,6,0) 72%),#050506 url(ugcard-gold.jpg) right center/cover;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}.ugct{display:flex;flex-direction:column;align-items:flex-start}.ugcs{font-size:11px;font-weight:800;font-style:italic;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#aa3a50;padding:4px 10px;border-radius:999px;margin-bottom:10px}.ugct img{width:120px;display:block;margin-bottom:8px;-webkit-touch-callout:none;pointer-events:none}.ugct p{margin:0;font-size:13px;font-weight:800;font-style:italic;color:#c9cad3;max-width:190px;line-height:1.3}.ugca{width:40px;height:40px;border-radius:20px;background:#aa3a50;display:grid;place-items:center;flex:none}</style></head><body><script>/* перенос данных со старого адреса chamsutdinov-bot.github.io/Universalgym */
 (function(){var h=location.hash;if(h.indexOf('#ugimp=')!==0)return;
 try{var d=JSON.parse(decodeURIComponent(escape(atob(h.slice(7).replace(/-/g,'+').replace(/_/g,'/')))));
 ['trenirovki_v1','trenirovki_lang','trenirovki_bg','ug_lic3','uw_lic3'].forEach(function(k){if(d[k]==null)return;var c=localStorage.getItem(k),put=!c;
@@ -137,8 +179,8 @@ try{var d=JSON.parse(decodeURIComponent(escape(atob(h.slice(7).replace(/-/g,'+')
  if(!put&&k==='trenirovki_v1'){put=c.length<d[k].length}
  if(put)localStorage.setItem(k,d[k])})}catch(e){}
 try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();</script>
-<div id="spl"><video src="splash/intro2.mp4" poster="splash/intro.jpg" autoplay muted loop playsinline webkit-playsinline></video><div class="sh"></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 10588 740" class="swm" aria-label="Universal Gym"><path fill="#9799a8" d="M466.88 716Q273.68 716 184.82 629.0Q95.96 542 130.5 385L215.2 0H498.4L415.24 378Q397.64 458 425.07 491.5Q452.5 525 511.29999999999995 525Q571.3 525 612.8699999999999 491.5Q654.4399999999999 458 672.04 378L755.1999999999999 0H1033.6L948.9 385Q914.36 542 787.22 629.0Q660.08 716 466.88 716ZM984.1999999999999 700 1138.1999999999998 0H1371.0L1704.48 426H1596.48L1690.1999999999998 0H1966.2L1812.1999999999998 700H1579.4L1245.92 274H1353.92L1260.1999999999998 700ZM1924.0 700 2078.0 0H2361.2L2207.2 700ZM2583.0 700 2381.7999999999997 0H2686.6L2845.7799999999997 591H2664.58L3092.2 0H3370.6L2861.3999999999996 700ZM3237.2 700 3391.2 0H4073.9999999999995L4034.8399999999997 178H3630.4399999999996L3554.7599999999998 522H3974.7599999999998L3935.5999999999995 700ZM3555.7999999999997 430 3593.2 260H3967.5999999999995L3930.2 430ZM4019.7999999999997 700 4173.799999999999 0H4566.2Q4759.4 0 4844.58 71.0Q4929.759999999999 142 4902.92 264Q4885.099999999999 345 4825.429999999999 403.5Q4765.759999999999 462 4673.139999999999 493.0Q4580.5199999999995 524 4462.92 524H4215.719999999999L4363.0599999999995 427L4303.0 700ZM4522.599999999999 700 4372.299999999999 445H4672.299999999999L4825.0 700ZM4357.339999999999 453 4254.879999999999 346H4484.08Q4542.879999999999 346 4575.919999999999 324.0Q4608.959999999999 302 4617.32 264Q4625.679999999999 226 4602.32 204.0Q4578.96 182 4520.16 182H4290.96L4440.5 75ZM5198.48 716Q5092.879999999999 716 4998.879999999999 696.0Q4904.879999999999 676 4848.32 644L4977.36 472Q5030.98 501 5100.929999999999 518.5Q5170.879999999999 536 5240.48 536Q5281.28 536 5305.67 531.5Q5330.0599999999995 527 5342.73 518.5Q5355.4 510 5358.04 498Q5362.219999999999 479 5339.44 468.0Q5316.66 457 5276.91 449.5Q5237.16 442 5189.83 433.5Q5142.5 425 5095.78 411.0Q5049.0599999999995 397 5012.719999999999 374.0Q4976.379999999999 351 4959.429999999999 313.5Q4942.48 276 4954.799999999999 220Q4969.099999999999 155 5024.67 101.5Q5080.24 48 5174.28 16.0Q5268.32 -16 5397.92 -16Q5483.12 -16 5562.62 -1.0Q5642.12 14 5701.299999999999 45L5578.48 216Q5521.799999999999 190 5466.459999999999 177.0Q5411.12 164 5355.92 164Q5315.12 164 5289.799999999999 170.0Q5264.48 176 5252.08 186.0Q5239.679999999999 196 5237.04 208Q5233.08 226 5255.969999999999 236.5Q5278.86 247 5318.719999999999 254.0Q5358.58 261 5406.62 269.0Q5454.66 277 5500.78 291.0Q5546.9 305 5583.24 328.0Q5619.58 351 5636.639999999999 388.0Q5653.7 425 5641.599999999999 480Q5627.5199999999995 544 5571.949999999999 597.5Q5516.379999999999 651 5422.83 683.5Q5329.28 716 5198.48 716ZM5560.999999999999 700 6082.199999999999 0H6360.599999999999L6573.799999999999 700H6280.999999999999L6139.159999999999 112H6249.5599999999995L5848.999999999999 700ZM5806.239999999999 578 5915.639999999999 408H6302.039999999999L6336.639999999999 578ZM6594.399999999999 700 6748.399999999999 0H7031.599999999999L6917.859999999999 517H7297.0599999999995L7256.799999999999 700ZM8076.879999999999 716Q7974.879999999999 716 7894.909999999999 689.5Q7814.939999999999 663 7762.719999999999 614.0Q7710.499999999999 565 7690.439999999999 498.0Q7670.379999999998 431 7688.199999999999 350Q7706.019999999999 269 7755.559999999999 202.0Q7805.0999999999985 135 7879.479999999999 86.0Q7953.859999999999 37 8046.689999999999 10.5Q8139.519999999999 -16 8243.919999999998 -16Q8368.72 -16 8458.82 19.0Q8548.919999999998 54 8598.22 119L8387.759999999998 252Q8356.519999999999 214 8314.609999999999 194.5Q8272.699999999999 175 8216.3 175Q8169.499999999998 175 8129.059999999999 187.0Q8088.619999999999 199 8057.159999999999 222.0Q8025.699999999999 245 8004.259999999998 277.0Q7982.819999999999 309 7973.799999999998 350Q7965.219999999998 389 7972.469999999998 421.5Q7979.719999999998 454 8001.059999999999 477.0Q8022.399999999999 500 8056.249999999998 512.5Q8090.0999999999985 525 8135.699999999999 525Q8183.699999999999 525 8232.269999999999 511.5Q8280.839999999998 498 8339.699999999999 465L8462.46 627Q8376.199999999999 670 8272.739999999998 693.0Q8169.279999999999 716 8076.879999999999 716ZM8462.46 627 8223.06 597 8281.579999999998 331H8527.579999999998ZM8758.599999999999 700 8826.14 393 8859.919999999998 534 8595.8 0H8894.599999999999L9072.3 365H8898.3L9238.999999999998 0H9512.599999999999L9015.919999999998 534L9109.339999999998 393L9041.8 700ZM9369.599999999999 700 9523.599999999999 0H9756.4L9991.859999999999 457H9869.46L10296.4 0H10529.199999999999L10377.599999999999 700H10119.599999999999L10199.919999999998 324H10240.72L9948.66 637H9823.859999999999L9659.919999999998 324H9710.32L9627.599999999999 700Z"/></svg><div class="t">Тренируйся умнее.<br>Живи лучше.</div><button type="button">Начать тренировку</button></div>
-<header class="top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 10588 740" class="wm" data-a="tab" data-v="home" aria-label="Universal Gym"><path fill="#9799a8" d="M466.88 716Q273.68 716 184.82 629.0Q95.96 542 130.5 385L215.2 0H498.4L415.24 378Q397.64 458 425.07 491.5Q452.5 525 511.29999999999995 525Q571.3 525 612.8699999999999 491.5Q654.4399999999999 458 672.04 378L755.1999999999999 0H1033.6L948.9 385Q914.36 542 787.22 629.0Q660.08 716 466.88 716ZM984.1999999999999 700 1138.1999999999998 0H1371.0L1704.48 426H1596.48L1690.1999999999998 0H1966.2L1812.1999999999998 700H1579.4L1245.92 274H1353.92L1260.1999999999998 700ZM1924.0 700 2078.0 0H2361.2L2207.2 700ZM2583.0 700 2381.7999999999997 0H2686.6L2845.7799999999997 591H2664.58L3092.2 0H3370.6L2861.3999999999996 700ZM3237.2 700 3391.2 0H4073.9999999999995L4034.8399999999997 178H3630.4399999999996L3554.7599999999998 522H3974.7599999999998L3935.5999999999995 700ZM3555.7999999999997 430 3593.2 260H3967.5999999999995L3930.2 430ZM4019.7999999999997 700 4173.799999999999 0H4566.2Q4759.4 0 4844.58 71.0Q4929.759999999999 142 4902.92 264Q4885.099999999999 345 4825.429999999999 403.5Q4765.759999999999 462 4673.139999999999 493.0Q4580.5199999999995 524 4462.92 524H4215.719999999999L4363.0599999999995 427L4303.0 700ZM4522.599999999999 700 4372.299999999999 445H4672.299999999999L4825.0 700ZM4357.339999999999 453 4254.879999999999 346H4484.08Q4542.879999999999 346 4575.919999999999 324.0Q4608.959999999999 302 4617.32 264Q4625.679999999999 226 4602.32 204.0Q4578.96 182 4520.16 182H4290.96L4440.5 75ZM5198.48 716Q5092.879999999999 716 4998.879999999999 696.0Q4904.879999999999 676 4848.32 644L4977.36 472Q5030.98 501 5100.929999999999 518.5Q5170.879999999999 536 5240.48 536Q5281.28 536 5305.67 531.5Q5330.0599999999995 527 5342.73 518.5Q5355.4 510 5358.04 498Q5362.219999999999 479 5339.44 468.0Q5316.66 457 5276.91 449.5Q5237.16 442 5189.83 433.5Q5142.5 425 5095.78 411.0Q5049.0599999999995 397 5012.719999999999 374.0Q4976.379999999999 351 4959.429999999999 313.5Q4942.48 276 4954.799999999999 220Q4969.099999999999 155 5024.67 101.5Q5080.24 48 5174.28 16.0Q5268.32 -16 5397.92 -16Q5483.12 -16 5562.62 -1.0Q5642.12 14 5701.299999999999 45L5578.48 216Q5521.799999999999 190 5466.459999999999 177.0Q5411.12 164 5355.92 164Q5315.12 164 5289.799999999999 170.0Q5264.48 176 5252.08 186.0Q5239.679999999999 196 5237.04 208Q5233.08 226 5255.969999999999 236.5Q5278.86 247 5318.719999999999 254.0Q5358.58 261 5406.62 269.0Q5454.66 277 5500.78 291.0Q5546.9 305 5583.24 328.0Q5619.58 351 5636.639999999999 388.0Q5653.7 425 5641.599999999999 480Q5627.5199999999995 544 5571.949999999999 597.5Q5516.379999999999 651 5422.83 683.5Q5329.28 716 5198.48 716ZM5560.999999999999 700 6082.199999999999 0H6360.599999999999L6573.799999999999 700H6280.999999999999L6139.159999999999 112H6249.5599999999995L5848.999999999999 700ZM5806.239999999999 578 5915.639999999999 408H6302.039999999999L6336.639999999999 578ZM6594.399999999999 700 6748.399999999999 0H7031.599999999999L6917.859999999999 517H7297.0599999999995L7256.799999999999 700ZM8076.879999999999 716Q7974.879999999999 716 7894.909999999999 689.5Q7814.939999999999 663 7762.719999999999 614.0Q7710.499999999999 565 7690.439999999999 498.0Q7670.379999999998 431 7688.199999999999 350Q7706.019999999999 269 7755.559999999999 202.0Q7805.0999999999985 135 7879.479999999999 86.0Q7953.859999999999 37 8046.689999999999 10.5Q8139.519999999999 -16 8243.919999999998 -16Q8368.72 -16 8458.82 19.0Q8548.919999999998 54 8598.22 119L8387.759999999998 252Q8356.519999999999 214 8314.609999999999 194.5Q8272.699999999999 175 8216.3 175Q8169.499999999998 175 8129.059999999999 187.0Q8088.619999999999 199 8057.159999999999 222.0Q8025.699999999999 245 8004.259999999998 277.0Q7982.819999999999 309 7973.799999999998 350Q7965.219999999998 389 7972.469999999998 421.5Q7979.719999999998 454 8001.059999999999 477.0Q8022.399999999999 500 8056.249999999998 512.5Q8090.0999999999985 525 8135.699999999999 525Q8183.699999999999 525 8232.269999999999 511.5Q8280.839999999998 498 8339.699999999999 465L8462.46 627Q8376.199999999999 670 8272.739999999998 693.0Q8169.279999999999 716 8076.879999999999 716ZM8462.46 627 8223.06 597 8281.579999999998 331H8527.579999999998ZM8758.599999999999 700 8826.14 393 8859.919999999998 534 8595.8 0H8894.599999999999L9072.3 365H8898.3L9238.999999999998 0H9512.599999999999L9015.919999999998 534L9109.339999999998 393L9041.8 700ZM9369.599999999999 700 9523.599999999999 0H9756.4L9991.859999999999 457H9869.46L10296.4 0H10529.199999999999L10377.599999999999 700H10119.599999999999L10199.919999999998 324H10240.72L9948.66 637H9823.859999999999L9659.919999999998 324H9710.32L9627.599999999999 700Z"/></svg></header>
+<div id="spl"><video src="splash/intro2.mp4" poster="splash/intro.jpg" autoplay muted loop playsinline webkit-playsinline></video><div class="sh"></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 10588 740" class="swm" aria-label="Universal Gym"><path style="fill:var(--mut)" d="M466.88 716Q273.68 716 184.82 629.0Q95.96 542 130.5 385L215.2 0H498.4L415.24 378Q397.64 458 425.07 491.5Q452.5 525 511.29999999999995 525Q571.3 525 612.8699999999999 491.5Q654.4399999999999 458 672.04 378L755.1999999999999 0H1033.6L948.9 385Q914.36 542 787.22 629.0Q660.08 716 466.88 716ZM984.1999999999999 700 1138.1999999999998 0H1371.0L1704.48 426H1596.48L1690.1999999999998 0H1966.2L1812.1999999999998 700H1579.4L1245.92 274H1353.92L1260.1999999999998 700ZM1924.0 700 2078.0 0H2361.2L2207.2 700ZM2583.0 700 2381.7999999999997 0H2686.6L2845.7799999999997 591H2664.58L3092.2 0H3370.6L2861.3999999999996 700ZM3237.2 700 3391.2 0H4073.9999999999995L4034.8399999999997 178H3630.4399999999996L3554.7599999999998 522H3974.7599999999998L3935.5999999999995 700ZM3555.7999999999997 430 3593.2 260H3967.5999999999995L3930.2 430ZM4019.7999999999997 700 4173.799999999999 0H4566.2Q4759.4 0 4844.58 71.0Q4929.759999999999 142 4902.92 264Q4885.099999999999 345 4825.429999999999 403.5Q4765.759999999999 462 4673.139999999999 493.0Q4580.5199999999995 524 4462.92 524H4215.719999999999L4363.0599999999995 427L4303.0 700ZM4522.599999999999 700 4372.299999999999 445H4672.299999999999L4825.0 700ZM4357.339999999999 453 4254.879999999999 346H4484.08Q4542.879999999999 346 4575.919999999999 324.0Q4608.959999999999 302 4617.32 264Q4625.679999999999 226 4602.32 204.0Q4578.96 182 4520.16 182H4290.96L4440.5 75ZM5198.48 716Q5092.879999999999 716 4998.879999999999 696.0Q4904.879999999999 676 4848.32 644L4977.36 472Q5030.98 501 5100.929999999999 518.5Q5170.879999999999 536 5240.48 536Q5281.28 536 5305.67 531.5Q5330.0599999999995 527 5342.73 518.5Q5355.4 510 5358.04 498Q5362.219999999999 479 5339.44 468.0Q5316.66 457 5276.91 449.5Q5237.16 442 5189.83 433.5Q5142.5 425 5095.78 411.0Q5049.0599999999995 397 5012.719999999999 374.0Q4976.379999999999 351 4959.429999999999 313.5Q4942.48 276 4954.799999999999 220Q4969.099999999999 155 5024.67 101.5Q5080.24 48 5174.28 16.0Q5268.32 -16 5397.92 -16Q5483.12 -16 5562.62 -1.0Q5642.12 14 5701.299999999999 45L5578.48 216Q5521.799999999999 190 5466.459999999999 177.0Q5411.12 164 5355.92 164Q5315.12 164 5289.799999999999 170.0Q5264.48 176 5252.08 186.0Q5239.679999999999 196 5237.04 208Q5233.08 226 5255.969999999999 236.5Q5278.86 247 5318.719999999999 254.0Q5358.58 261 5406.62 269.0Q5454.66 277 5500.78 291.0Q5546.9 305 5583.24 328.0Q5619.58 351 5636.639999999999 388.0Q5653.7 425 5641.599999999999 480Q5627.5199999999995 544 5571.949999999999 597.5Q5516.379999999999 651 5422.83 683.5Q5329.28 716 5198.48 716ZM5560.999999999999 700 6082.199999999999 0H6360.599999999999L6573.799999999999 700H6280.999999999999L6139.159999999999 112H6249.5599999999995L5848.999999999999 700ZM5806.239999999999 578 5915.639999999999 408H6302.039999999999L6336.639999999999 578ZM6594.399999999999 700 6748.399999999999 0H7031.599999999999L6917.859999999999 517H7297.0599999999995L7256.799999999999 700ZM8076.879999999999 716Q7974.879999999999 716 7894.909999999999 689.5Q7814.939999999999 663 7762.719999999999 614.0Q7710.499999999999 565 7690.439999999999 498.0Q7670.379999999998 431 7688.199999999999 350Q7706.019999999999 269 7755.559999999999 202.0Q7805.0999999999985 135 7879.479999999999 86.0Q7953.859999999999 37 8046.689999999999 10.5Q8139.519999999999 -16 8243.919999999998 -16Q8368.72 -16 8458.82 19.0Q8548.919999999998 54 8598.22 119L8387.759999999998 252Q8356.519999999999 214 8314.609999999999 194.5Q8272.699999999999 175 8216.3 175Q8169.499999999998 175 8129.059999999999 187.0Q8088.619999999999 199 8057.159999999999 222.0Q8025.699999999999 245 8004.259999999998 277.0Q7982.819999999999 309 7973.799999999998 350Q7965.219999999998 389 7972.469999999998 421.5Q7979.719999999998 454 8001.059999999999 477.0Q8022.399999999999 500 8056.249999999998 512.5Q8090.0999999999985 525 8135.699999999999 525Q8183.699999999999 525 8232.269999999999 511.5Q8280.839999999998 498 8339.699999999999 465L8462.46 627Q8376.199999999999 670 8272.739999999998 693.0Q8169.279999999999 716 8076.879999999999 716ZM8462.46 627 8223.06 597 8281.579999999998 331H8527.579999999998ZM8758.599999999999 700 8826.14 393 8859.919999999998 534 8595.8 0H8894.599999999999L9072.3 365H8898.3L9238.999999999998 0H9512.599999999999L9015.919999999998 534L9109.339999999998 393L9041.8 700ZM9369.599999999999 700 9523.599999999999 0H9756.4L9991.859999999999 457H9869.46L10296.4 0H10529.199999999999L10377.599999999999 700H10119.599999999999L10199.919999999998 324H10240.72L9948.66 637H9823.859999999999L9659.919999999998 324H9710.32L9627.599999999999 700Z"/></svg><div class="t">Тренируйся умнее.<br>Живи лучше.</div><button type="button">Начать тренировку</button></div>
+<header class="top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 10588 740" class="wm" data-a="tab" data-v="home" aria-label="Universal Gym"><path style="fill:var(--mut)" d="M466.88 716Q273.68 716 184.82 629.0Q95.96 542 130.5 385L215.2 0H498.4L415.24 378Q397.64 458 425.07 491.5Q452.5 525 511.29999999999995 525Q571.3 525 612.8699999999999 491.5Q654.4399999999999 458 672.04 378L755.1999999999999 0H1033.6L948.9 385Q914.36 542 787.22 629.0Q660.08 716 466.88 716ZM984.1999999999999 700 1138.1999999999998 0H1371.0L1704.48 426H1596.48L1690.1999999999998 0H1966.2L1812.1999999999998 700H1579.4L1245.92 274H1353.92L1260.1999999999998 700ZM1924.0 700 2078.0 0H2361.2L2207.2 700ZM2583.0 700 2381.7999999999997 0H2686.6L2845.7799999999997 591H2664.58L3092.2 0H3370.6L2861.3999999999996 700ZM3237.2 700 3391.2 0H4073.9999999999995L4034.8399999999997 178H3630.4399999999996L3554.7599999999998 522H3974.7599999999998L3935.5999999999995 700ZM3555.7999999999997 430 3593.2 260H3967.5999999999995L3930.2 430ZM4019.7999999999997 700 4173.799999999999 0H4566.2Q4759.4 0 4844.58 71.0Q4929.759999999999 142 4902.92 264Q4885.099999999999 345 4825.429999999999 403.5Q4765.759999999999 462 4673.139999999999 493.0Q4580.5199999999995 524 4462.92 524H4215.719999999999L4363.0599999999995 427L4303.0 700ZM4522.599999999999 700 4372.299999999999 445H4672.299999999999L4825.0 700ZM4357.339999999999 453 4254.879999999999 346H4484.08Q4542.879999999999 346 4575.919999999999 324.0Q4608.959999999999 302 4617.32 264Q4625.679999999999 226 4602.32 204.0Q4578.96 182 4520.16 182H4290.96L4440.5 75ZM5198.48 716Q5092.879999999999 716 4998.879999999999 696.0Q4904.879999999999 676 4848.32 644L4977.36 472Q5030.98 501 5100.929999999999 518.5Q5170.879999999999 536 5240.48 536Q5281.28 536 5305.67 531.5Q5330.0599999999995 527 5342.73 518.5Q5355.4 510 5358.04 498Q5362.219999999999 479 5339.44 468.0Q5316.66 457 5276.91 449.5Q5237.16 442 5189.83 433.5Q5142.5 425 5095.78 411.0Q5049.0599999999995 397 5012.719999999999 374.0Q4976.379999999999 351 4959.429999999999 313.5Q4942.48 276 4954.799999999999 220Q4969.099999999999 155 5024.67 101.5Q5080.24 48 5174.28 16.0Q5268.32 -16 5397.92 -16Q5483.12 -16 5562.62 -1.0Q5642.12 14 5701.299999999999 45L5578.48 216Q5521.799999999999 190 5466.459999999999 177.0Q5411.12 164 5355.92 164Q5315.12 164 5289.799999999999 170.0Q5264.48 176 5252.08 186.0Q5239.679999999999 196 5237.04 208Q5233.08 226 5255.969999999999 236.5Q5278.86 247 5318.719999999999 254.0Q5358.58 261 5406.62 269.0Q5454.66 277 5500.78 291.0Q5546.9 305 5583.24 328.0Q5619.58 351 5636.639999999999 388.0Q5653.7 425 5641.599999999999 480Q5627.5199999999995 544 5571.949999999999 597.5Q5516.379999999999 651 5422.83 683.5Q5329.28 716 5198.48 716ZM5560.999999999999 700 6082.199999999999 0H6360.599999999999L6573.799999999999 700H6280.999999999999L6139.159999999999 112H6249.5599999999995L5848.999999999999 700ZM5806.239999999999 578 5915.639999999999 408H6302.039999999999L6336.639999999999 578ZM6594.399999999999 700 6748.399999999999 0H7031.599999999999L6917.859999999999 517H7297.0599999999995L7256.799999999999 700ZM8076.879999999999 716Q7974.879999999999 716 7894.909999999999 689.5Q7814.939999999999 663 7762.719999999999 614.0Q7710.499999999999 565 7690.439999999999 498.0Q7670.379999999998 431 7688.199999999999 350Q7706.019999999999 269 7755.559999999999 202.0Q7805.0999999999985 135 7879.479999999999 86.0Q7953.859999999999 37 8046.689999999999 10.5Q8139.519999999999 -16 8243.919999999998 -16Q8368.72 -16 8458.82 19.0Q8548.919999999998 54 8598.22 119L8387.759999999998 252Q8356.519999999999 214 8314.609999999999 194.5Q8272.699999999999 175 8216.3 175Q8169.499999999998 175 8129.059999999999 187.0Q8088.619999999999 199 8057.159999999999 222.0Q8025.699999999999 245 8004.259999999998 277.0Q7982.819999999999 309 7973.799999999998 350Q7965.219999999998 389 7972.469999999998 421.5Q7979.719999999998 454 8001.059999999999 477.0Q8022.399999999999 500 8056.249999999998 512.5Q8090.0999999999985 525 8135.699999999999 525Q8183.699999999999 525 8232.269999999999 511.5Q8280.839999999998 498 8339.699999999999 465L8462.46 627Q8376.199999999999 670 8272.739999999998 693.0Q8169.279999999999 716 8076.879999999999 716ZM8462.46 627 8223.06 597 8281.579999999998 331H8527.579999999998ZM8758.599999999999 700 8826.14 393 8859.919999999998 534 8595.8 0H8894.599999999999L9072.3 365H8898.3L9238.999999999998 0H9512.599999999999L9015.919999999998 534L9109.339999999998 393L9041.8 700ZM9369.599999999999 700 9523.599999999999 0H9756.4L9991.859999999999 457H9869.46L10296.4 0H10529.199999999999L10377.599999999999 700H10119.599999999999L10199.919999999998 324H10240.72L9948.66 637H9823.859999999999L9659.919999999998 324H9710.32L9627.599999999999 700Z"/></svg></header>
 <main id="app"></main>
 <nav id="tab"><button data-a="tab" data-v="home" data-s="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span>Тренировки</span></button><button data-a="tab" data-v="log" data-s="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Журнал</span></button><button data-a="tab" data-v="prog" data-s="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Прогресс</span></button><button data-a="tab" data-v="food" data-s="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"/></svg><span>Питание</span></button><button data-a="tab" data-v="plan" data-s="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>План</span></button></nav>
 <div id="rest"><span>Отдых</span><b id="restT">1:30</b><em data-a="rskip">Пропустить</em></div>
@@ -146,7 +188,7 @@ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})
 <script>window.UGD={"ARN": [{"t": "Грудь и спина", "it": [["Жим штанги лёжа", "15·10·8·6·4", "b"], ["Жим штанги на наклонной скамье", "15·10·8·6·4", "e"], ["Разведение гантелей лёжа", "10·8·6", "e"], ["Отжимания на брусьях", "15·10·8", "e", 1], ["Пуллоувер со штангой", "3×15", "e"], ["Подтягивания широким хватом", "4×10", "e", 1], ["Тяга Т-грифа", "15·12·8·6", "e"], ["Тяга штанги в наклоне", "4×8–12", "e"], ["Скручивания на полу", "3×25", "e", 1]]}, {"t": "Плечи и руки", "it": [["Жим штанги стоя", "15·10·8·8·6", "b"], ["Разведение гантелей стоя", "4×8", "e"], ["Обратная бабочка", "4×8", "e"], ["Шраги с гантелями", "3×10", "e"], ["Подъём штанги на бицепс стоя", "15·10·8·6·4", "e"], ["Сгибание рук с гантелями на наклонной скамье", "4×8", "e"], ["Концентрированные сгибания", "3×8", "e"], ["Французский жим лёжа", "15·10·8·6", "e"], ["Разгибание рук на блоке", "3×8", "e"], ["Сгибание запястий со штангой", "4×10", "e"], ["Обратное сгибание запястий со штангой", "3×10", "e"], ["Подъёмы на носки сидя в тренажёре", "4×10", "e"], ["Обратные скручивания", "4×25", "e", 1]]}, {"t": "Ноги", "it": [["Приседания со штангой", "20·10·8·6·4", "b"], ["Фронтальные приседания", "10·8·8·6", "e"], ["Приседания в гакк-машине", "3×10", "e"], ["Разгибание ног", "4×12", "e"], ["Сгибание ног", "20·10·8·6", "e"], ["Становая тяга на прямых ногах", "3×10", "e"], ["Подъёмы на носки стоя в тренажёре", "15·10·8·8", "e"], ["Гиперэкстензии", "3×10", "e", 1], ["Скручивания на полу", "3×25", "e", 1]]}, {"t": "Грудь и спина", "it": [["Жим гантелей на наклонной", "15·10·8·8·6", "b"], ["Подтягивания", "5×10", "e", 1], ["Жим гантелей на скамье с наклоном вниз", "10·8·8·6", "e"], ["Тяга верхнего блока узким хватом", "4×10", "e"], ["Сведение в кроссовере", "3×12–15", "e"], ["Тяга нижнего блока к поясу", "4×10", "e"], ["Отжимания на брусьях", "3×15", "e", 1], ["Пуллоувер с гантелью", "4×10", "e"], ["Подъём ног к перекладине", "4×15", "e", 1]]}, {"t": "Плечи и руки", "it": [["Жим гантелей сидя", "15·10·8·8·6", "b"], ["Разведение гантелей сидя", "4×8", "e"], ["Высокая тяга штанги узким хватом", "4×10", "e"], ["Обратная бабочка", "4×8", "e"], ["Сгибание рук на Скотте", "4×10", "e"], ["Подъём гантелей на бицепс попеременно", "4×8", "e"], ["Жим лёжа узким хватом", "4×8–10", "e"], ["Разгибание рук на блоке с канатом", "4×8", "e"], ["Отжимания", "4×15", "e", 1], ["Сгибание запястий со штангой", "4×10", "e"], ["Обратное сгибание запястий со штангой", "4×10", "e"], ["Подъёмы на носки стоя в тренажёре", "15·10·8·8", "e"], ["Скручивания на блоке", "4×25", "e"]]}, {"t": "Ноги", "it": [["Приседания со штангой", "15·10·8·8·6·4", "b"], ["Приседания в гакк-машине", "15·10·8·8·8", "e"], ["Сгибание ног", "15·10·8·8·8", "e"], ["Разгибание ног", "5×12", "e"], ["Выпады с гантелями", "3×10", "e"], ["Становая тяга на прямых ногах", "4×10", "e"], ["Подъёмы на носки сидя в тренажёре", "4×10", "e"], ["Скручивания на полу", "3×25", "e", 1]]}], "ARNFS": [[["Приседания со штангой", "3×8–12", "b"], ["Жим ногами", "3×10–12", "b"], ["Фронтальные приседания", "3×8–10", "b"], ["Выпады с гантелями", "3×10", "b"], ["Приседания в гакк-машине", "3×10–12", "b"]], [["Жим штанги лёжа", "3×8–12", "e"], ["Жим штанги на наклонной скамье", "3×8–12", "e"], ["Жим гантелей лёжа", "3×8–12", "e"], ["Жим гантелей на наклонной", "3×8–12", "e"], ["Отжимания на брусьях", "3×10–12", "e", 1]], [["Подтягивания широким хватом", "3×8–10", "e", 1], ["Тяга штанги в наклоне", "3×8–12", "e"], ["Тяга верхнего блока к груди", "3×10–12", "e"], ["Тяга Т-грифа", "3×8–12", "e"], ["Тяга нижнего блока к поясу", "3×10–12", "e"], ["Становая тяга", "3×6–8", "e"]], [["Жим штанги стоя", "3×8–12", "e"], ["Жим гантелей сидя", "3×8–12", "e"], ["Разведение гантелей стоя", "3×10–12", "e"], ["Жим Арнольда сидя с опорой", "3×8–12", "e"]], [["Подъём штанги на бицепс стоя", "3×8–12", "e"], ["Подъём гантелей на бицепс попеременно", "3×8–12", "e"], ["Молотковые сгибания", "3×10–12", "e"], ["Сгибание рук на Скотте", "3×10–12", "e"]], [["Французский жим лёжа", "3×8–12", "e"], ["Жим лёжа узким хватом", "3×8–12", "e"], ["Разгибание рук на блоке с канатом", "3×10–12", "e"], ["Отжимания на брусьях", "3×10–12", "e", 1]], [["Скручивания на полу", "3×20", "e", 1], ["Подъём ног к перекладине", "3×12", "e", 1], ["Подъёмы на носки стоя в тренажёре", "3×15", "e"], ["Обратные скручивания", "3×15", "e", 1]]], "ARNSL": {"Грудь и спина": [["Жим штанги лёжа", "Жим гантелей на наклонной"], ["Жим штанги на наклонной скамье", "Жим гантелей на скамье с наклоном вниз"], ["Разведение гантелей лёжа", "Сведение в кроссовере"], ["Отжимания на брусьях", "Пуллоувер со штангой", "Пуллоувер с гантелью"], ["Подтягивания широким хватом", "Подтягивания", "Тяга верхнего блока узким хватом"], ["Тяга Т-грифа", "Тяга штанги в наклоне", "Тяга нижнего блока к поясу"], ["Тяга штанги в наклоне", "Тяга нижнего блока к поясу", "Тяга Т-грифа"], ["Скручивания на полу", "Подъём ног к перекладине"]], "Плечи и руки": [["Жим штанги стоя", "Жим гантелей сидя"], ["Разведение гантелей стоя", "Разведение гантелей сидя", "Высокая тяга штанги узким хватом"], ["Обратная бабочка", "Шраги с гантелями"], ["Подъём штанги на бицепс стоя", "Сгибание рук на Скотте"], ["Сгибание рук с гантелями на наклонной скамье", "Концентрированные сгибания", "Подъём гантелей на бицепс попеременно"], ["Французский жим лёжа", "Жим лёжа узким хватом"], ["Разгибание рук на блоке", "Разгибание рук на блоке с канатом", "Отжимания"], ["Сгибание запястий со штангой", "Подъёмы на носки сидя в тренажёре", "Обратные скручивания", "Скручивания на блоке", "Обратное сгибание запястий со штангой", "Подъёмы на носки стоя в тренажёре"]], "Ноги": [["Приседания со штангой"], ["Фронтальные приседания", "Приседания в гакк-машине", "Выпады с гантелями"], ["Разгибание ног"], ["Сгибание ног"], ["Становая тяга на прямых ногах", "Гиперэкстензии"], ["Приседания в гакк-машине", "Выпады с гантелями", "Фронтальные приседания"], ["Подъёмы на носки стоя в тренажёре", "Подъёмы на носки сидя в тренажёре"], ["Скручивания на полу"]]}, "CFD": [{"t": "День 1", "it": [["Приседания со штангой", "5×1 мин", "x"], ["Бёрпи", "5×1 мин", "x", 1], ["Присед с блином и выжиманием вперёд", "5×1 мин (блин у груди, на подъёме выжимай вперёд)", "x"], ["Подтягивания", "5×1 мин", "x", 1], ["Обратные выпады с блином", "5×1 мин (блин перед собой, поворот корпуса)", "x"], ["Отжимания", "5×1 мин", "x", 1], ["«Руль» с блином", "5×1 мин (30 сек в каждую сторону)", "x"], ["Планка", "5×1 мин", "x", 1]]}, {"t": "День 2", "it": [["Становая тяга", "5×1 мин", "x"], ["Прыжки на тумбу", "5×1 мин", "x", 1], ["Приседания с блином над головой", "5×1 мин (блин на прямых руках над головой)", "x"], ["Гребля на тренажёре", "5×1 мин", "x", 1], ["«Гало» с блином", "5×1 мин (30 сек в каждую сторону)", "x"], ["Подъём ног к перекладине", "5×1 мин", "x", 1], ["Жим штанги стоя", "5×1 мин", "x"], ["Планка", "5×1 мин", "x", 1]]}, {"t": "День 3", "it": [["Фронтальные приседания", "5×1 мин", "x"], ["Отжимания", "5×1 мин", "x", 1], ["Трастеры с блином", "5×1 мин (из приседа блин вверх)", "x"], ["Скакалка", "5×1 мин", "x", 1], ["Русские скручивания с блином", "5×1 мин (ноги от пола, блин у груди)", "x"], ["Бёрпи", "5×1 мин", "x", 1], ["Махи гирей", "5×1 мин", "x"], ["Подъём ног к перекладине", "5×1 мин", "x", 1]]}, {"t": "День 4", "it": [["Броски мяча в стену", "5×1 мин", "x"], ["Подтягивания", "5×1 мин", "x", 1], ["Фермерская прогулка", "5×1 мин", "x"], ["Гребля на тренажёре", "5×1 мин", "x", 1], ["Пуловер с блином в мостике", "5×1 мин (блин за голову на прямых руках)", "x"], ["Прыжки на тумбу", "5×1 мин", "x", 1], ["Подъём блина перед собой и над головой", "5×1 мин (прямые руки, без раскачки)", "x"], ["«Дровосек» с блином", "5×1 мин (по диагонали сверху вниз, меняй стороны)", "x"]]}], "CFN": "Сигнал: один — началась минута работы, два — 30 секунд отдыха. Держи экран и звук включёнными.", "WOM": [{"t": "Ягодицы и ноги", "it": [["Ягодичный мостик со штангой", "4×8–12", "b"], ["Румынская тяга с гантелями", "3×10–12", "e"], ["Болгарские выпады", "3×10–12 на каждую ногу", "e"], ["Отведение ноги назад на блоке", "3×12–15 на каждую ногу", "e"], ["Разведение ног в тренажёре", "3×15–20", "e"]]}, {"t": "Верх тела", "it": [["Жим гантелей сидя с опорой", "3×10–12", "b"], ["Тяга верхнего блока к груди", "3×10–12", "b"], ["Горизонтальная тяга с опорой", "3×12", "e"], ["Разведение гантелей сидя", "3×12–15", "e"], ["Разгибание рук на блоке с канатом", "3×12–15", "e"], ["Сгибание рук с гантелями", "3×12–15", "e"]]}, {"t": "Ноги и пресс", "it": [["Жим ногами", "4×10–12", "b"], ["Приседания гоблет", "3×10–12", "e"], ["Сгибание ног", "3×12–15", "e"], ["Разгибание ног", "3×12–15", "e"], ["Сведение ног в тренажёре", "3×15–20", "e"], ["Скручивания на блоке", "3×15", "e"]]}, {"t": "Ягодицы и корпус", "it": [["Румынская тяга с гантелями", "4×10–12", "b"], ["Ягодичный мостик со штангой", "3×12–15", "e"], ["Отведение ноги в сторону на блоке", "3×15 на каждую ногу", "e"], ["Жим гантелей лёжа", "3×10–12", "e"], ["Тяга гантели в наклоне с опорой", "3×12 на каждую руку", "e"], ["Скручивания на блоке", "3×15–20", "e"]]}], "BPN": ["Грудь", "Дельты", "Трицепс", "Верх спины", "Рекорд"], "BPD": [[{"t": "День 1", "it": [["Жим штанги лёжа с паузой", "5–6×3 (пауза 1–2 сек на груди)", "b"], ["Жим гантелей на скамье с наклоном вниз", "5×5–8", "e"], ["Тяга верхнего блока к груди", "5×6", "e"]]}, {"t": "День 2", "it": [["Приседания «колодец»", "6×3", "x"], ["Жим от груди в тренажёре", "4×5", "x"], ["Подъём штанги на бицепс стоя", "4×6–8", "x"]]}, {"t": "День 3", "it": [["Разгибание ног", "5×6", "x"], ["Жим штанги лёжа (лёгкий день)", "5×3, на 20% легче понедельника", "b"], ["Жим гантелей на наклонной", "5×6", "e"], ["Шраги с гантелями", "3×8", "x"]]}], [{"t": "День 1", "it": [["Жим штанги лёжа", "5×5 (без паузы, только касание груди)", "b"], ["Жим гантелей сидя", "5×5", "e"], ["Жим от плеч в тренажёре", "5×3", "e"], ["Тяга на блоке книзу", "4×6–8", "x"]]}, {"t": "День 2", "it": [["Приседания «колодец»", "5×6", "x"], ["Разведение гантелей сидя", "3×10–12", "x"], ["Сведение в кроссовере", "3×10–12", "x"]]}, {"t": "День 3", "it": [["Разгибание ног", "5×6", "x"], ["Жим гантелей сидя на скамье 80°", "6×3", "e"], ["Подъём гантелей на бицепс попеременно", "3×6–8", "x"]]}], [{"t": "День 1", "it": [["Жим штанги лёжа", "5×5, затем 4×1 тяжелее (одиночные с паузой)", "b"], ["Жим лёжа узким хватом", "5×6 (хват 40 см)", "e"], ["Разгибание рук на блоке с канатом", "3×10", "e"], ["Тяга на блоке книзу", "5×4", "x"]]}, {"t": "День 2", "it": [["Приседания «колодец»", "5×5", "x"], ["Подъём штанги на бицепс стоя", "3×6", "x"], ["Французский жим лёжа", "3×8", "e"]]}, {"t": "День 3", "it": [["Разгибание ног", "5×5", "x"], ["Жим лёжа узким хватом (пауза, лёгкий день)", "5×3 + 2×5 на 12 кг легче", "e"], ["Жим гантелей сидя", "5×6", "x"]]}], [{"t": "День 1", "it": [["Жим штанги лёжа", "6×5, короткая пауза на груди", "b"], ["Шраги с гантелями", "6×5", "e"], ["Жим лёжа узким хватом", "2×6–8", "x"], ["Тяга верхнего блока к груди", "4×6–8", "e"]]}, {"t": "День 2", "it": [["Жим гантелей сидя", "5×6", "x"], ["Тяга на блоке книзу", "5×8–10", "e"], ["Тяга верхнего блока широким хватом", "3×8–10", "e"], ["Горизонтальная тяга с опорой", "2×8–10", "e"]]}, {"t": "День 3", "it": [["Приседания «колодец»", "6×5", "x"], ["Разгибание ног", "4×8", "x"], ["Молотковые сгибания", "3×8–10", "x"]]}], [{"t": "День 1", "it": [["Жим штанги лёжа", "", "b"], ["Жим гантелей на наклонной", "4×5–8 (только 1–2 недели мини-цикла)", "x", 1], ["Тяга на блоке книзу", "4×5–8", "e"]]}, {"t": "День 2", "it": [["Приседания «колодец»", "6×3 (лёгкие, без отказа)", "x"], ["Разгибание ног", "3×8", "x"]]}, {"t": "День 3", "it": [["Жим гантелей сидя", "5×5 (только 1–2 недели мини-цикла)", "x", 1], ["Подъём штанги на бицепс стоя", "5×5", "x"], ["Сгибание рук обратным хватом", "4×15", "x"]]}]], "BPW": ["5–7×5, вес растёт, последний сет — максимум на 5", "5–7×3, вес растёт, последний сет — максимум на 3", "2×5 разминка, затем 4–7 одиночных до 95% от рекорда", "2×5 разминка, затем одиночные и попытка нового рекорда"], "WCF": [{"t": "День 1", "it": [["Приседания гоблет", "5×1 мин", "x"], ["Бёрпи", "5×1 мин", "x", 1], ["Ягодичный мостик с блином", "5×1 мин", "x"], ["Горный скалолаз", "5×1 мин", "x", 1], ["Выпады с гантелями", "5×1 мин", "x"], ["Отжимания с коленей", "5×1 мин", "x", 1], ["Скакалка", "5×1 мин", "x", 1], ["Планка", "5×1 мин", "x", 1]]}, {"t": "День 2", "it": [["Румынская тяга с гантелями", "5×1 мин", "x"], ["Приседания с прыжком", "5×1 мин", "x", 1], ["Жим гантелей сидя с опорой", "5×1 мин", "x"], ["Гребля на тренажёре", "5×1 мин", "x", 1], ["Присед с блином и выжиманием вперёд", "5×1 мин (блин у груди, на подъёме выжимай вперёд)", "x"], ["Скручивания на полу", "5×1 мин", "x", 1], ["Тяга гантели в наклоне с опорой", "5×1 мин", "x"], ["Планка", "5×1 мин", "x", 1]]}, {"t": "День 3", "it": [["Обратные выпады с блином", "5×1 мин (блин перед собой, поворот корпуса)", "x"], ["Бёрпи", "5×1 мин", "x", 1], ["Трастеры с блином", "5×1 мин (из приседа блин вверх)", "x"], ["Скакалка", "5×1 мин", "x", 1], ["Русские скручивания с блином", "5×1 мин (ноги от пола, блин у груди)", "x"], ["Горный скалолаз", "5×1 мин", "x", 1], ["Махи гирей", "5×1 мин", "x"], ["Мёртвый жук", "5×1 мин", "x", 1]]}, {"t": "День 4", "it": [["Ягодичный мостик с блином", "5×1 мин", "x"], ["Прыжки на тумбу", "5×1 мин", "x", 1], ["«Дровосек» с блином", "5×1 мин (по диагонали сверху вниз, меняй стороны)", "x"], ["Гребля на тренажёре", "5×1 мин", "x", 1], ["Пуловер с блином в мостике", "5×1 мин (блин за голову на прямых руках)", "x"], ["Приседания с прыжком", "5×1 мин", "x", 1], ["Выпады с гантелями", "5×1 мин", "x"], ["Скручивания на полу", "5×1 мин", "x", 1]]}], "WH": [{"t": "Ягодицы и ноги", "it": [["Ягодичный мостик с резинкой", "4×15", "e", 1], ["Приседания с резинкой над коленями", "4×15", "e", 1], ["Шаги в стороны с резинкой", "3×12 на каждую сторону", "e", 1], ["Отведение ноги в сторону с резинкой", "3×15 на каждую ногу", "e", 1], ["Румынская тяга с гантелями", "3×12", "e"], ["Мостик на одной ноге", "3×12 на каждую ногу", "e", 1]]}, {"t": "Верх тела", "it": [["Отжимания с коленей", "4×10–15", "e", 1], ["Тяга резинки к поясу сидя", "4×15", "e", 1], ["Разведение рук с резинкой в стороны", "3×15", "e", 1], ["Тяга резинки к лицу", "3×15", "e", 1], ["Сгибание рук с резинкой", "3×15", "e", 1], ["Разгибание рук с резинкой", "3×15", "e", 1]]}, {"t": "Ягодицы и корпус", "it": [["Обратные выпады с резинкой", "3×12 на каждую ногу", "e", 1], ["Ягодичные «ослики» с резинкой", "3×15 на каждую ногу", "e", 1], ["Приседания гоблет", "3×12", "e"], ["Румынская тяга с резинкой", "3×15", "e", 1], ["Скручивания на полу", "3×15–20", "e", 1], ["Мёртвый жук", "3×10 на каждую сторону", "e", 1]]}], "WHN": "Резинку подбирай так, чтобы последние повторения давались с усилием. Отдых 45–60 секунд.", "PICS": {"Приседания со штангой": 1, "Приседания «колодец»": 2, "Жим штанги лёжа": 3, "Жим штанги на наклонной скамье": 4, "Жим гантелей лёжа": 5, "Жим гантелей на наклонной": 6, "Разведение гантелей лёжа": 7, "Жим гантелей на скамье с наклоном вниз": 8, "Отжимания на брусьях": 9, "Отжимания": 10, "Пуллоувер со штангой": 11, "Пуллоувер с гантелью": 12, "Сведение в кроссовере": 13, "Подтягивания широким хватом": 14, "Подтягивания": 15, "Тяга верхнего блока к груди": 16, "Тяга верхнего блока узким хватом": 17, "Тяга штанги в наклоне": 18, "Тяга Т-грифа": 19, "Тяга нижнего блока к поясу": 20, "Становая тяга": 21, "Гиперэкстензии": 22, "Жим штанги стоя": 23, "Жим гантелей сидя": 24, "Жим Арнольда сидя с опорой": 25, "Разведение гантелей стоя": 26, "Разведение гантелей сидя": 27, "Обратная бабочка": 28, "Высокая тяга штанги узким хватом": 29, "Шраги с гантелями": 30, "Подъём штанги на бицепс стоя": 31, "Подъём гантелей на бицепс попеременно": 32, "Молотковые сгибания": 33, "Сгибание рук с гантелями на наклонной скамье": 34, "Концентрированные сгибания": 35, "Сгибание рук на Скотте": 36, "Французский жим лёжа": 37, "Жим лёжа узким хватом": 38, "Разгибание рук на блоке": 39, "Разгибание рук на блоке с канатом": 40, "Сгибание запястий со штангой": 41, "Обратное сгибание запястий со штангой": 42, "Фронтальные приседания": 43, "Приседания в гакк-машине": 44, "Жим ногами": 45, "Выпады с гантелями": 46, "Разгибание ног": 47, "Сгибание ног": 48, "Становая тяга на прямых ногах": 49, "Подъёмы на носки стоя в тренажёре": 50, "Подъёмы на носки сидя в тренажёре": 51, "Скручивания на полу": 52, "Обратные скручивания": 53, "Скручивания на блоке": 54, "Подъём ног к перекладине": 55, "Жим штанги лёжа с паузой": 3, "Жим штанги лёжа (лёгкий день)": 3, "Жим лёжа узким хватом (пауза, лёгкий день)": 38, "Жим гантелей сидя на скамье 80°": 24, "Жим гантелей сидя с опорой": 24, "Горизонтальная тяга с опорой": 56, "Тяга на блоке книзу": 16, "Тяга в тренажёре с опорой на грудь": 57, "Жим от груди в тренажёре": 58, "Сведение в тренажёре": 59, "Жим в Смите на наклонной": 60, "Тяга верхнего блока широким хватом": 61, "Тяга верхнего блока обратным хватом": 62, "Тяга гантели в наклоне с опорой": 63, "Тяга прямыми руками на блоке": 64, "Подтягивания обратным хватом": 65, "Сведение ног в тренажёре": 66, "Разведение ног в тренажёре": 67, "Болгарские выпады": 68, "Румынская тяга со штангой": 69, "Приседания в Смите": 70, "Приседания гоблет": 71, "Зашагивания на скамью с гантелями": 72, "Ягодичный мостик со штангой": 73, "Жим от плеч в тренажёре": 74, "Махи в сторону на блоке": 75, "Подъём гантелей перед собой": 76, "Тяга каната к лицу": 77, "Разведение гантелей в наклоне": 78, "Шраги со штангой": 79, "Сгибание рук с гантелями": 80, "Сгибание рук на нижнем блоке": 81, "Сгибание рук обратным хватом": 82, "Разгибание руки с гантелью из-за головы": 83, "Разгибание рук из-за головы на блоке": 84, "Кикбэк с гантелью": 85, "Отжимания от скамьи": 86, "Бёрпи": 87, "Присед с блином и выжиманием вперёд": 88, "Обратные выпады с блином": 89, "«Руль» с блином": 90, "Прыжки на тумбу": 91, "Планка": 92, "Гребля на тренажёре": 93, "Приседания с блином над головой": 94, "«Гало» с блином": 95, "Трастеры с блином": 96, "Скакалка": 97, "Русские скручивания с блином": 98, "Махи гирей": 99, "Броски мяча в стену": 100, "Фермерская прогулка": 101, "Подъём блина перед собой и над головой": 102, "«Дровосек» с блином": 103, "Пуловер с блином в мостике": 104}, "PICSW": {"Румынская тяга с гантелями": 1, "Отведение ноги назад на блоке": 2, "Отведение ноги в сторону на блоке": 3, "Ягодичный мостик с блином": 4, "Сумо-приседания с гантелью": 5, "Мостик на одной ноге": 6, "Подтягивания в гравитроне": 7, "Мёртвый жук": 8, "Подъём ног лёжа": 9, "Боковая планка": 10, "Велосипед лёжа": 11, "Ролик для пресса": 12, "Горный скалолаз": 13, "Отжимания с коленей": 14, "Приседания с прыжком": 15, "Ягодичный мостик с резинкой": 16, "Приседания с резинкой над коленями": 17, "Шаги в стороны с резинкой": 18, "Отведение ноги в сторону с резинкой": 19, "Тяга резинки к поясу сидя": 20, "Разведение рук с резинкой в стороны": 21, "Тяга резинки к лицу": 22, "Сгибание рук с резинкой": 23, "Разгибание рук с резинкой": 24, "Обратные выпады с резинкой": 25, "Ягодичные «ослики» с резинкой": 26, "Румынская тяга с резинкой": 27, "Ягодичный мостик со штангой": 28, "Румынская тяга со штангой": 29, "Болгарские выпады": 30, "Выпады с гантелями": 31, "Зашагивания на скамью с гантелями": 32, "Гиперэкстензии": 33, "Разведение ног в тренажёре": 34, "Жим ногами": 35, "Приседания со штангой": 36, "Приседания в гакк-машине": 37, "Приседания гоблет": 38, "Сгибание ног": 39, "Разгибание ног": 40, "Сведение ног в тренажёре": 41, "Приседания в Смите": 42, "Подъёмы на носки стоя в тренажёре": 43, "Подъёмы на носки сидя в тренажёре": 44, "Тяга верхнего блока к груди": 45, "Горизонтальная тяга с опорой": 46, "Тяга гантели в наклоне с опорой": 47, "Тяга верхнего блока узким хватом": 48, "Тяга верхнего блока широким хватом": 49, "Тяга верхнего блока обратным хватом": 50, "Тяга в тренажёре с опорой на грудь": 51, "Тяга нижнего блока к поясу": 52, "Тяга прямыми руками на блоке": 53, "Тяга Т-грифа": 54, "Жим гантелей сидя с опорой": 55, "Жим от плеч в тренажёре": 56, "Разведение гантелей сидя": 57, "Обратная бабочка": 58, "Разведение гантелей стоя": 59, "Махи в сторону на блоке": 60, "Подъём гантелей перед собой": 61, "Жим Арнольда сидя с опорой": 62, "Тяга каната к лицу": 63, "Разведение гантелей в наклоне": 64, "Шраги с гантелями": 65, "Сгибание рук с гантелями": 66, "Разгибание рук на блоке с канатом": 67, "Молотковые сгибания": 68, "Разгибание рук на блоке": 69, "Подъём штанги на бицепс стоя": 70, "Сгибание рук на нижнем блоке": 71, "Концентрированные сгибания": 72, "Французский жим лёжа": 73, "Разгибание руки с гантелью из-за головы": 74, "Кикбэк с гантелью": 75, "Отжимания от скамьи": 76, "Скручивания на блоке": 77, "Скручивания на полу": 78, "Планка": 79, "Обратные скручивания": 80, "Подъём ног к перекладине": 81, "Русские скручивания с блином": 82, "Жим гантелей лёжа": 83, "Бёрпи": 84, "Скакалка": 85, "Гребля на тренажёре": 86, "Присед с блином и выжиманием вперёд": 87, "Обратные выпады с блином": 88, "Трастеры с блином": 89, "Махи гирей": 90, "Прыжки на тумбу": 91, "«Дровосек» с блином": 92, "Пуловер с блином в мостике": 93}, "MN": ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"], "DN": ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"], "WK": [[[["Хлеб 150 г (≈5 кусков)", 375], ["Масло сливочное 30 г", 224], ["Сыр 100 г", 360], ["Чай + 2 ч. л. сахара", 40]], [["Суп 300 г (1 тарелка)", 150], ["Говядина варёная 150 г", 381], ["Хлеб 190 г (≈6 кусков)", 475]], [["Макароны варёные 250 г", 280], ["Сосиски 4 шт", 532], ["Хлеб 60 г (≈2 куска)", 150], ["Чай + 2 ч. л. сахара", 40]]], [[["Блины 280 г (≈6 шт)", 644], ["Сметана 50 г", 103], ["Мёд 40 г", 131], ["Молоко 200 мл", 120]], [["Плов 380 г", 722], ["Хлеб 100 г (≈3 куска)", 250], ["Чай + 2 ч. л. сахара", 40]], [["Хлеб 150 г (≈5 кусков)", 375], ["Масло сливочное 30 г", 224], ["Колбаса варёная 130 г", 334], ["Чай + 2 ч. л. сахара", 40]]], [[["Яйца 3 шт", 259], ["Хлеб 170 г (≈6 кусков)", 425], ["Масло сливочное 35 г", 262], ["Чай + 2 ч. л. сахара", 40]], [["Хинкали 480 г (≈8 шт)", 845], ["Хлеб 50 г (≈2 куска)", 125], ["Чай + 2 ч. л. сахара", 40]], [["Творог 200 г", 318], ["Сметана 50 г", 103], ["Хлеб 130 г (≈4 куска)", 325], ["Масло сливочное 20 г", 150], ["Мёд 30 г", 98]]], [[["Хлеб 180 г (≈6 кусков)", 450], ["Масло сливочное 30 г", 224], ["Мёд 40 г", 131], ["Молоко 300 мл", 180]], [["Гречка варёная 250 г", 275], ["Курица варёная 200 г", 408], ["Хлеб 100 г (≈3 куска)", 250], ["Масло сливочное 10 г", 75]], [["Долма 350 г (≈10 шт)", 682], ["Хлеб 100 г (≈3 куска)", 250], ["Чай + 2 ч. л. сахара", 40]]], [[["Блины 230 г (≈5 шт)", 529], ["Творог 100 г", 159], ["Сметана 40 г", 82], ["Мёд 20 г", 66], ["Молоко 250 мл", 150]], [["Суп 300 г (1 тарелка)", 150], ["Курица варёная 150 г", 306], ["Хлеб 150 г (≈5 кусков)", 375], ["Масло сливочное 20 г", 150]], [["Пельмени 300 г (≈25 шт)", 750], ["Сметана 40 г", 82], ["Хлеб 50 г (≈2 куска)", 125], ["Чай + 2 ч. л. сахара", 40]]], [[["Яйца 3 шт", 259], ["Хлеб 180 г (≈6 кусков)", 450], ["Масло сливочное 30 г", 224], ["Чай + 2 ч. л. сахара", 40]], [["Картофельное пюре 250 г", 265], ["Котлеты 200 г", 440], ["Хлеб 120 г (≈4 куска)", 300]], [["Курзе 390 г (≈10 шт)", 897], ["Сметана 30 г", 62], ["Чай + 2 ч. л. сахара", 40]]], [[["Хлеб 150 г (≈5 кусков)", 375], ["Масло сливочное 30 г", 224], ["Сыр 60 г", 216], ["Халва 30 г", 155], ["Чай + 2 ч. л. сахара", 40]], [["Рис варёный 250 г", 290], ["Говядина варёная 160 г", 406], ["Хлеб 120 г (≈4 куска)", 300]], [["Хлеб 160 г (≈5 кусков)", 400], ["Масло сливочное 20 г", 150], ["Сушёное мясо 100 г", 280], ["Молоко 250 мл", 150]]]], "WKW": {"mass": [[[["Овсянка на молоке 380 г", 388], ["Банан 1 шт", 114], ["Чай или кофе без сахара", 0]], [["Борщ 300 г (1 тарелка)", 150], ["Куриная грудка варёная 200 г", 274], ["Хлеб ржаной 80 г (≈3 куска)", 168]], [["Творог 5% 170 г", 206], ["Мёд 15 г", 49]], [["Гречка варёная 210 г", 231], ["Котлеты из курицы 100 г", 190], ["Огурцы, помидоры 150 г", 27]]], [[["Яйца 2 шт", 173], ["Хлеб ржаной 100 г (≈3 куска)", 210], ["Сыр 30 г", 108], ["Чай или кофе без сахара", 0]], [["Рис варёный 190 г", 220], ["Курица запечённая 140 г", 266], ["Салат из капусты с маслом 140 г", 98]], [["Кефир 1% 450 мл", 180], ["Яблоко 1 шт", 70]], [["Рыба отварная (минтай, хек) 220 г", 176], ["Картофель отварной 220 г", 180], ["Овощи тушёные 170 г", 94]]], [[["Творог 5% 280 г", 339], ["Сметана 15% 30 г", 48], ["Банан 1 шт", 114]], [["Суп куриный с овощами 300 г (1 тарелка)", 120], ["Макароны варёные 220 г", 246], ["Куриная грудка варёная 170 г", 233]], [["Йогурт натуральный 240 г", 158], ["Сухофрукты 40 г", 104]], [["Говядина тушёная 120 г", 264], ["Гречка варёная 150 г", 165], ["Огурцы, помидоры 150 г", 27]]], [[["Овсянка на молоке 390 г", 398], ["Яблоко 1 шт", 70], ["Мёд 10 г", 33]], [["Щи 300 г (1 тарелка)", 105], ["Котлеты из курицы 170 г", 323], ["Картофельное пюре 170 г", 180]], [["Яйца 2 шт", 173], ["Хлеб ржаной 30 г (≈1 кусок)", 63], ["Огурцы, помидоры 100 г", 18]], [["Куриная грудка варёная 150 г", 206], ["Рис варёный 150 г", 174], ["Морковь тёртая с яблоком 150 г", 68]]], [[["Яйца 2 шт", 173], ["Хлеб ржаной 120 г (≈4 куска)", 252], ["Масло сливочное 10 г", 75], ["Чай или кофе без сахара", 0]], [["Гороховый суп 300 г (1 тарелка)", 198], ["Хлеб ржаной 90 г (≈3 куска)", 189], ["Куриная грудка варёная 150 г", 206]], [["Творог 5% 160 г", 194], ["Варенье 20 г", 52]], [["Печень тушёная 120 г", 204], ["Гречка варёная 120 г", 132], ["Винегрет 120 г", 96]]], [[["Творог 5% 230 г", 278], ["Сметана 15% 30 г", 48], ["Хлеб ржаной 50 г (≈2 куска)", 105], ["Сыр 20 г", 72]], [["Борщ 300 г (1 тарелка)", 150], ["Говядина тушёная 130 г", 286], ["Хлеб ржаной 80 г (≈3 куска)", 168]], [["Кефир 1% 340 мл", 136], ["Банан 1 шт", 114]], [["Рыба отварная (минтай, хек) 220 г", 176], ["Рис варёный 160 г", 186], ["Овощи тушёные 160 г", 88]]], [[["Овсянка на молоке 380 г", 388], ["Банан 1 шт", 114], ["Чай или кофе без сахара", 0]], [["Макароны варёные 250 г", 280], ["Котлеты из курицы 150 г", 285], ["Огурцы, помидоры 190 г", 34]], [["Йогурт натуральный 270 г", 178], ["Яблоко 1 шт", 70]], [["Курица запечённая 120 г", 228], ["Картофель отварной 150 г", 123], ["Салат из капусты с маслом 150 г", 105]]]], "cut": [[[["Овсянка на молоке 320 г", 326], ["Яблоко 1 шт", 70]], [["Борщ 300 г (1 тарелка)", 150], ["Куриная грудка варёная 170 г", 233], ["Хлеб ржаной 30 г (≈1 кусок)", 63]], [["Кефир 1% 380 мл", 152]], [["Рыба отварная (минтай, хек) 240 г", 192], ["Овощи тушёные 240 г", 132], ["Огурцы, помидоры 120 г", 22]]], [[["Яйца 2 шт", 173], ["Хлеб ржаной 90 г (≈3 куска)", 189], ["Огурцы, помидоры 160 г", 29], ["Чай или кофе без сахара", 0]], [["Гречка варёная 140 г", 154], ["Куриная грудка варёная 140 г", 192], ["Салат из капусты с маслом 140 г", 98]], [["Яблоко 1 шт", 70], ["Кефир 1% 200 мл", 80]], [["Творог 5% 260 г", 315], ["Огурцы, помидоры 200 г", 36]]], [[["Творог 5% 240 г", 290], ["Банан 1 шт", 114]], [["Суп куриный с овощами 300 г (1 тарелка)", 120], ["Котлеты из курицы 150 г", 285], ["Огурцы, помидоры 230 г", 41]], [["Йогурт натуральный 230 г", 152]], [["Куриная грудка варёная 170 г", 233], ["Овощи тушёные 220 г", 121]]], [[["Овсянка на молоке 390 г", 398], ["Чай или кофе без сахара", 0]], [["Щи 300 г (1 тарелка)", 105], ["Рыба отварная (минтай, хек) 290 г", 232], ["Картофель отварной 140 г", 115]], [["Кефир 1% 380 мл", 152]], [["Яйца 2 шт", 173], ["Салат из капусты с маслом 250 г", 175]]], [[["Яйца 2 шт", 173], ["Хлеб ржаной 80 г (≈3 куска)", 168], ["Сыр 15 г", 54], ["Чай или кофе без сахара", 0]], [["Рис варёный 170 г", 197], ["Куриная грудка варёная 170 г", 233], ["Огурцы, помидоры 170 г", 31]], [["Яблоко 1 шт", 70], ["Кефир 1% 200 мл", 80]], [["Печень тушёная 130 г", 221], ["Овощи тушёные 220 г", 121]]], [[["Творог 5% 250 г", 302], ["Сметана 15% 20 г", 32], ["Яблоко 1 шт", 70]], [["Борщ 300 г (1 тарелка)", 150], ["Говядина тушёная 100 г", 220], ["Хлеб ржаной 40 г (≈1 кусок)", 84]], [["Кефир 1% 380 мл", 152]], [["Рыба отварная (минтай, хек) 290 г", 232], ["Морковь тёртая с яблоком 210 г", 94], ["Огурцы, помидоры 140 г", 25]]], [[["Овсянка на молоке 280 г", 286], ["Банан 1 шт", 114]], [["Гречка варёная 150 г", 165], ["Котлеты из курицы 100 г", 190], ["Салат из капусты с маслом 150 г", 105]], [["Йогурт натуральный 230 г", 152]], [["Куриная грудка варёная 160 г", 219], ["Винегрет 160 г", 128]]]]}, "GK": ["chest", "back", "legs", "shoulders", "biceps", "triceps"], "GKW": ["glutes", "legs", "back", "shoulders", "arms", "abs"], "LIB": {"chest": {"n": "Грудь", "b": [["Жим штанги лёжа", "4×8–10"], ["Жим от груди в тренажёре", "4×8–10"], ["Жим штанги на наклонной скамье", "4×8–10"], ["Жим гантелей лёжа", "4×8–10"]], "e": [["Жим гантелей на наклонной", "3×10–12"], ["Сведение в кроссовере", "3×12–15"], ["Сведение в тренажёре", "3×12–15"], ["Разведение гантелей лёжа", "3×12–15"], ["Жим в Смите на наклонной", "3×10–12"], ["Жим гантелей на скамье с наклоном вниз", "3×10–12"], ["Отжимания на брусьях", "3×10–12", 1], ["Отжимания", "3×15–20", 1], ["Пуллоувер с гантелью", "3×12"]]}, "back": {"n": "Спина", "b": [["Тяга верхнего блока к груди", "4×8–12"], ["Горизонтальная тяга с опорой", "4×8–12"], ["Подтягивания", "4×6–10", 1], ["Становая тяга", "4×5–6"], ["Тяга штанги в наклоне", "4×8–10"]], "e": [["Тяга верхнего блока узким хватом", "3×10–12"], ["Тяга в тренажёре с опорой на грудь", "3×10–12"], ["Горизонтальная тяга с опорой", "3×10–12"], ["Тяга верхнего блока к груди", "3×10–12"], ["Тяга верхнего блока широким хватом", "3×10–12"], ["Тяга верхнего блока обратным хватом", "3×10–12"], ["Тяга гантели в наклоне с опорой", "3×10–12 на каждую руку"], ["Тяга Т-грифа", "3×8–10"], ["Тяга нижнего блока к поясу", "3×10–12"], ["Тяга прямыми руками на блоке", "3×12–15"], ["Подтягивания обратным хватом", "3×6–10", 1], ["Гиперэкстензии", "3×12–15", 1]]}, "legs": {"n": "Ноги", "b": [["Приседания «колодец»", "3×10–12"], ["Приседания со штангой", "4×6–10"], ["Жим ногами", "4×10–12"], ["Фронтальные приседания", "4×6–8"], ["Приседания в гакк-машине", "4×8–12"]], "e": [["Разгибание ног", "3×12–15"], ["Сгибание ног", "3×12–15"], ["Сведение ног в тренажёре", "3×12–15"], ["Разведение ног в тренажёре", "3×12–15"], ["Выпады с гантелями", "3×10–12 на каждую ногу"], ["Болгарские выпады", "3×10–12 на каждую ногу"], ["Румынская тяга со штангой", "3×8–10"], ["Приседания в Смите", "3×10–12"], ["Приседания гоблет", "3×10–12"], ["Зашагивания на скамью с гантелями", "3×10–12 на каждую ногу"], ["Ягодичный мостик со штангой", "3×10–12"], ["Подъёмы на носки стоя в тренажёре", "4×12–20"], ["Подъёмы на носки сидя в тренажёре", "3×15–20"]]}, "shoulders": {"n": "Плечи", "b": [["Жим гантелей сидя с опорой", "4×8–10"], ["Жим штанги стоя", "4×6–8"], ["Жим от плеч в тренажёре", "4×8–10"]], "e": [["Разведение гантелей сидя", "3×12–15"], ["Обратная бабочка", "3×12–15"], ["Шраги с гантелями", "3×12–15"], ["Разведение гантелей стоя", "3×12–15"], ["Махи в сторону на блоке", "3×12–15 на каждую руку"], ["Подъём гантелей перед собой", "3×12–15"], ["Жим Арнольда сидя с опорой", "3×10–12"], ["Тяга каната к лицу", "3×12–15"], ["Разведение гантелей в наклоне", "3×12–15"], ["Высокая тяга штанги узким хватом", "3×10–12"], ["Шраги со штангой", "3×12–15"]]}, "biceps": {"n": "Бицепс", "b": [], "e": [["Сгибание рук с гантелями", "3×10–12"], ["Молотковые сгибания", "3×10–12"], ["Сгибание рук на Скотте", "3×10–12"], ["Подъём штанги на бицепс стоя", "3×8–12"], ["Подъём гантелей на бицепс попеременно", "3×10–12"], ["Сгибание рук на нижнем блоке", "3×12–15"], ["Концентрированные сгибания", "3×10–12 на каждую руку"], ["Сгибание рук с гантелями на наклонной скамье", "3×10–12"], ["Сгибание рук обратным хватом", "3×12–15"]]}, "triceps": {"n": "Трицепс", "b": [], "e": [["Разгибание рук на блоке с канатом", "3×10–12"], ["Разгибание рук на блоке", "3×10–12"], ["Французский жим лёжа", "3×10–12"], ["Жим лёжа узким хватом", "3×8–10"], ["Отжимания на брусьях", "3×10–12", 1], ["Разгибание руки с гантелью из-за головы", "3×10–12"], ["Разгибание рук из-за головы на блоке", "3×12–15"], ["Кикбэк с гантелью", "3×12 на каждую руку"], ["Отжимания от скамьи", "3×12–15", 1]]}}, "LIBW": {"glutes": {"n": "Ягодицы", "b": [["Ягодичный мостик со штангой", "4×8–12"], ["Румынская тяга с гантелями", "4×10–12"], ["Румынская тяга со штангой", "4×8–12"]], "e": [["Болгарские выпады", "3×10–12 на каждую ногу"], ["Отведение ноги назад на блоке", "3×12–15 на каждую ногу"], ["Отведение ноги в сторону на блоке", "3×15 на каждую ногу"], ["Ягодичный мостик с блином", "3×12–15"], ["Выпады с гантелями", "3×10–12 на каждую ногу"], ["Зашагивания на скамью с гантелями", "3×10–12 на каждую ногу"], ["Сумо-приседания с гантелью", "3×12–15"], ["Гиперэкстензии", "3×15", 1], ["Разведение ног в тренажёре", "3×15–20"], ["Мостик на одной ноге", "3×12 на каждую ногу", 1]]}, "legs": {"n": "Ноги", "b": [["Жим ногами", "4×10–12"], ["Приседания со штангой", "4×8–10"], ["Приседания в гакк-машине", "4×10–12"]], "e": [["Приседания гоблет", "3×10–12"], ["Сгибание ног", "3×12–15"], ["Разгибание ног", "3×12–15"], ["Сведение ног в тренажёре", "3×15–20"], ["Разведение ног в тренажёре", "3×15–20"], ["Выпады с гантелями", "3×10–12 на каждую ногу"], ["Болгарские выпады", "3×10–12 на каждую ногу"], ["Приседания в Смите", "3×10–12"], ["Зашагивания на скамью с гантелями", "3×10–12 на каждую ногу"], ["Подъёмы на носки стоя в тренажёре", "3×15–20"], ["Подъёмы на носки сидя в тренажёре", "3×15–20"]]}, "back": {"n": "Спина", "b": [["Тяга верхнего блока к груди", "3×10–12"], ["Подтягивания в гравитроне", "4×8–12", 1]], "e": [["Горизонтальная тяга с опорой", "3×12"], ["Тяга гантели в наклоне с опорой", "3×12 на каждую руку"], ["Тяга верхнего блока узким хватом", "3×12"], ["Тяга верхнего блока широким хватом", "3×12"], ["Тяга верхнего блока обратным хватом", "3×12"], ["Тяга в тренажёре с опорой на грудь", "3×12"], ["Тяга нижнего блока к поясу", "3×12"], ["Тяга прямыми руками на блоке", "3×12–15"], ["Тяга Т-грифа", "3×10–12"], ["Гиперэкстензии", "3×12–15", 1]]}, "shoulders": {"n": "Плечи", "b": [["Жим гантелей сидя с опорой", "3×10–12"], ["Жим от плеч в тренажёре", "3×10–12"]], "e": [["Разведение гантелей сидя", "3×12–15"], ["Обратная бабочка", "3×12–15"], ["Разведение гантелей стоя", "3×12–15"], ["Махи в сторону на блоке", "3×12–15 на каждую руку"], ["Подъём гантелей перед собой", "3×12–15"], ["Жим Арнольда сидя с опорой", "3×10–12"], ["Тяга каната к лицу", "3×15"], ["Разведение гантелей в наклоне", "3×12–15"], ["Шраги с гантелями", "3×12–15"]]}, "arms": {"n": "Руки", "b": [], "e": [["Сгибание рук с гантелями", "3×12–15"], ["Разгибание рук на блоке с канатом", "3×12–15"], ["Молотковые сгибания", "3×12–15"], ["Разгибание рук на блоке", "3×12–15"], ["Подъём штанги на бицепс стоя", "3×12"], ["Сгибание рук на нижнем блоке", "3×12–15"], ["Концентрированные сгибания", "3×12 на каждую руку"], ["Французский жим лёжа", "3×12"], ["Разгибание руки с гантелью из-за головы", "3×12"], ["Кикбэк с гантелью", "3×12 на каждую руку"], ["Отжимания от скамьи", "3×12–15", 1]]}, "abs": {"n": "Пресс", "b": [], "e": [["Скручивания на блоке", "3×15–20"], ["Скручивания на полу", "3×15–20", 1], ["Мёртвый жук", "3×10 на каждую сторону", 1], ["Планка", "3×1 мин", 1], ["Обратные скручивания", "3×15", 1], ["Подъём ног к перекладине", "3×10–15", 1], ["Подъём ног лёжа", "3×15", 1], ["Боковая планка", "3×40 сек на каждую сторону", 1], ["Велосипед лёжа", "3×20", 1], ["Русские скручивания с блином", "3×20"], ["Ролик для пресса", "3×10–12", 1], ["Горный скалолаз", "3×30 сек", 1]]}}, "SV": {"mm": "<svg viewBox=\"0 0 377 1082\" height=\"124\" aria-hidden=\"true\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M60.5 1082.0 L32.5 1082.0 L18.5 1080.0 L9.0 1075.5 L7.0 1072.5 L7.0 1066.5 L13.0 1056.5 L21.0 1032.5 L21.0 1010.5 L28.0 993.5 L31.0 977.5 L33.0 924.5 L30.0 857.5 L32.0 841.5 L38.0 822.5 L45.0 808.5 L68.0 772.5 L75.0 746.5 L84.0 726.5 L85.0 708.5 L83.0 662.5 L87.0 615.5 L105.0 533.5 L116.0 501.5 L117.0 466.5 L123.0 446.5 L132.0 425.5 L127.0 413.5 L127.0 386.5 L124.0 372.5 L86.5 319.0 L80.0 326.5 L74.0 347.5 L67.0 362.5 L54.0 380.5 L52.0 386.5 L56.0 441.5 L48.0 484.5 L46.0 505.5 L46.0 526.5 L52.0 540.5 L64.0 554.5 L73.0 572.5 L79.0 595.5 L79.0 605.5 L73.5 607.0 L71.0 604.5 L66.0 585.5 L62.5 583.0 L57.5 583.0 L53.0 590.5 L54.0 603.5 L57.5 609.0 L64.5 611.0 L68.0 614.5 L75.0 622.5 L75.0 625.5 L71.5 628.0 L62.5 628.0 L49.5 625.0 L37.5 620.0 L33.0 615.5 L21.0 589.5 L23.0 554.5 L19.0 540.5 L18.0 517.5 L0.0 445.5 L0.0 412.5 L2.0 405.5 L1.0 383.5 L9.0 361.5 L10.0 346.5 L16.0 322.5 L16.0 306.5 L19.0 290.5 L33.0 261.5 L31.0 249.5 L32.0 228.5 L40.0 207.5 L44.0 201.5 L58.5 188.0 L69.5 183.0 L81.5 182.0 L88.5 179.0 L103.5 167.0 L145.5 142.0 L149.0 137.5 L153.0 116.5 L152.0 110.5 L144.0 93.5 L132.0 77.5 L128.0 64.5 L129.0 47.5 L137.0 26.5 L151.5 13.0 L168.5 4.0 L181.5 0.0 L205.5 0.0 L212.5 3.0 L225.5 2.0 L236.5 7.0 L245.0 19.5 L245.0 31.5 L240.0 40.5 L240.0 45.5 L243.0 51.5 L242.0 66.5 L249.0 78.5 L249.0 82.5 L244.0 90.5 L243.0 102.5 L241.0 106.5 L241.0 121.5 L236.5 126.0 L216.5 126.0 L214.0 128.5 L212.0 137.5 L213.0 149.5 L219.5 158.0 L260.5 186.0 L281.5 191.0 L293.5 198.0 L302.0 206.5 L309.0 219.5 L315.0 246.5 L315.0 260.5 L307.0 285.5 L307.0 293.5 L315.0 317.5 L320.0 364.5 L323.0 375.5 L342.0 415.5 L347.0 467.5 L353.0 505.5 L361.0 529.5 L363.0 544.5 L377.0 582.5 L377.0 590.5 L373.0 601.5 L372.0 611.5 L353.5 625.0 L346.5 625.0 L340.5 622.0 L337.0 617.5 L338.0 613.5 L343.5 609.0 L351.5 608.0 L355.0 604.5 L357.0 597.5 L355.0 590.5 L350.5 588.0 L345.5 602.0 L342.5 604.0 L339.0 599.5 L340.0 575.5 L337.0 565.5 L337.0 558.5 L341.0 546.5 L341.0 540.5 L323.0 504.5 L295.0 460.5 L287.0 444.5 L283.0 429.5 L279.5 427.0 L276.0 431.5 L276.0 434.5 L283.0 441.5 L290.0 468.5 L305.0 506.5 L315.0 545.5 L323.0 592.5 L323.0 630.5 L318.0 672.5 L311.0 697.5 L301.0 715.5 L305.0 750.5 L301.0 763.5 L298.0 788.5 L300.0 810.5 L300.0 845.5 L286.0 932.5 L284.0 962.5 L285.0 982.5 L290.0 1000.5 L311.5 1020.0 L343.5 1041.0 L358.5 1043.0 L367.5 1047.0 L376.0 1053.5 L376.0 1056.5 L364.5 1062.0 L323.5 1061.0 L294.5 1051.0 L264.5 1053.0 L247.5 1052.0 L244.5 1051.0 L239.0 1044.5 L239.0 1031.5 L246.0 1004.5 L247.0 957.5 L241.0 902.5 L228.0 865.5 L227.0 837.5 L236.0 791.5 L242.0 772.5 L242.0 764.5 L239.0 754.5 L235.0 716.5 L229.0 686.5 L211.0 634.5 L205.0 597.5 L202.5 594.0 L200.5 594.0 L197.0 598.5 L188.0 627.5 L169.0 667.5 L166.0 692.5 L160.0 716.5 L153.0 730.5 L138.0 750.5 L135.0 764.5 L130.0 776.5 L110.0 811.5 L105.0 862.5 L98.0 881.5 L83.0 909.5 L66.0 959.5 L61.0 981.5 L64.0 1011.5 L60.0 1022.5 L60.0 1032.5 L62.0 1045.5 L69.0 1061.5 L69.0 1072.5 L67.0 1077.5 L60.5 1082.0Z\"></path></svg>", "mc": "<svg viewBox=\"0 0 333 1002\" height=\"124\" aria-hidden=\"true\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M121.5 1002.0 L70.5 999.0 L40.5 986.0 L35.0 976.5 L36.0 964.5 L45.0 935.5 L46.0 900.5 L29.0 815.5 L28.0 780.5 L36.0 750.5 L49.0 724.5 L60.0 708.5 L66.0 692.5 L68.0 673.5 L64.0 623.5 L66.0 560.5 L60.0 546.5 L54.0 524.5 L53.0 485.5 L35.0 454.5 L16.0 415.5 L10.0 397.5 L4.0 361.5 L0.0 350.5 L0.0 340.5 L4.0 324.5 L6.0 291.5 L12.0 263.5 L26.0 221.5 L37.0 198.5 L52.0 178.5 L65.5 167.0 L84.5 154.0 L121.5 135.0 L127.5 131.0 L136.0 120.5 L138.0 111.5 L125.0 57.5 L126.0 40.5 L135.0 20.5 L146.5 10.0 L164.5 1.0 L200.5 0.0 L214.5 3.0 L222.5 7.0 L231.5 8.0 L237.5 11.0 L243.0 16.5 L245.0 21.5 L244.0 28.5 L239.0 36.5 L239.0 46.5 L242.0 58.5 L239.0 76.5 L247.0 89.5 L247.0 95.5 L240.5 100.0 L237.0 105.5 L232.0 133.5 L225.5 138.0 L218.5 140.0 L217.0 143.5 L222.5 150.0 L248.5 162.0 L261.5 171.0 L276.0 191.5 L285.0 221.5 L288.0 259.5 L294.0 278.5 L302.0 315.5 L318.0 351.5 L326.0 391.5 L332.0 454.5 L333.0 521.5 L324.0 542.5 L317.5 549.0 L299.5 557.0 L295.0 562.5 L293.0 616.5 L289.0 643.5 L282.0 669.5 L281.0 689.5 L273.0 716.5 L267.0 728.5 L265.0 754.5 L259.0 788.5 L243.0 839.5 L230.0 890.5 L231.0 911.5 L238.5 924.0 L277.5 953.0 L309.5 965.0 L313.0 971.5 L305.5 978.0 L265.5 978.0 L229.5 970.0 L186.5 972.0 L176.5 969.0 L172.0 964.5 L171.0 949.5 L178.0 928.5 L183.0 901.5 L182.0 837.5 L181.0 827.5 L173.0 799.5 L172.0 777.5 L177.0 750.5 L196.0 701.5 L183.0 653.5 L183.0 646.5 L181.5 646.0 L172.0 662.5 L162.0 686.5 L148.0 705.5 L139.0 727.5 L127.0 746.5 L123.0 764.5 L120.0 793.5 L115.0 810.5 L104.0 836.5 L96.0 870.5 L93.0 888.5 L93.0 917.5 L98.0 939.5 L107.0 954.5 L130.5 977.0 L144.5 986.0 L147.0 989.5 L147.0 995.5 L141.5 1000.0 L128.5 1000.0 L121.5 1002.0ZM76.0 370.5 L80.0 365.5 L87.0 345.5 L86.0 336.5 L79.5 324.0 L72.0 329.5 L65.0 342.5 L65.0 349.5 L69.0 363.5 L71.0 367.5 L74.5 371.0 L76.0 370.5ZM293.0 495.5 L303.0 479.5 L304.0 467.5 L293.0 445.5 L292.0 439.5 L289.5 438.0 L283.0 444.5 L275.0 459.5 L282.0 471.5 L286.0 493.5 L288.5 496.0 L293.0 495.5ZM302.0 541.5 L306.0 538.5 L310.0 531.5 L311.0 520.5 L308.5 517.0 L303.0 518.5 L295.0 536.5 L295.0 539.5 L297.5 542.0 L302.0 541.5Z\"></path></svg>", "ws": "<svg viewBox=\"0 0 390 959\" height=\"124\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M110 0 L98 6 L87 18 L86 25 L76 43 L76 48 L73 49 L71 56 L72 68 L67 77 L65 93 L65 107 L67 108 L65 122 L70 124 L70 130 L67 136 L67 150 L71 159 L69 153 L69 143 L76 141 L83 142 L83 149 L80 154 L81 167 L67 171 L53 181 L49 188 L43 208 L42 231 L44 249 L38 275 L37 314 L34 329 L27 344 L15 383 L11 444 L9 458 L5 469 L6 486 L0 514 L0 520 L5 529 L9 542 L31 557 L34 553 L37 553 L37 550 L34 548 L34 541 L38 539 L38 506 L35 491 L27 479 L27 462 L34 437 L54 394 L58 369 L62 357 L62 332 L68 318 L72 297 L78 284 L82 262 L84 259 L90 259 L99 273 L109 283 L111 291 L122 309 L123 332 L110 347 L105 360 L94 371 L85 388 L70 408 L58 436 L54 457 L54 477 L57 489 L58 519 L70 605 L71 630 L68 644 L67 662 L52 700 L47 723 L48 754 L59 809 L64 847 L64 873 L61 882 L64 902 L60 928 L53 946 L53 950 L56 954 L72 957 L96 958 L104 955 L104 942 L96 922 L96 906 L93 897 L95 880 L91 870 L88 852 L88 838 L94 796 L106 748 L106 720 L103 685 L113 664 L117 649 L117 639 L122 630 L127 614 L130 591 L130 567 L133 562 L142 523 L146 480 L153 479 L167 490 L171 507 L182 536 L196 563 L232 621 L245 664 L251 674 L251 726 L255 750 L261 765 L276 786 L291 818 L303 852 L305 863 L305 883 L298 900 L298 908 L304 915 L328 924 L332 928 L336 936 L338 946 L341 950 L350 953 L360 953 L365 956 L383 955 L388 953 L389 950 L384 943 L371 937 L362 925 L354 904 L342 883 L340 872 L334 857 L327 823 L315 731 L309 712 L297 685 L296 643 L287 622 L287 600 L283 571 L275 540 L269 529 L263 506 L257 491 L231 444 L231 403 L229 394 L229 376 L224 357 L223 341 L225 320 L228 310 L235 309 L241 327 L242 353 L247 365 L252 387 L279 438 L287 460 L287 470 L282 480 L282 494 L284 499 L283 540 L293 544 L301 539 L311 529 L312 517 L316 504 L309 488 L305 469 L305 457 L302 452 L297 433 L289 373 L284 356 L273 332 L268 310 L268 268 L263 250 L268 211 L263 181 L255 169 L244 163 L235 161 L217 162 L180 144 L180 127 L184 118 L208 121 L213 116 L212 108 L216 104 L216 100 L218 98 L218 89 L224 86 L224 83 L219 75 L219 68 L223 67 L224 47 L222 37 L217 30 L215 20 L208 13 L198 8 L184 7 L170 3 L160 3 L144 7 L138 11 L132 11 L127 4 L121 1Z\"/></svg>", "wf": "<svg viewBox=\"0 0 415 944\" height=\"124\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M149 0 L148 3 L141 3 L125 12 L120 30 L108 30 L103 34 L103 38 L98 43 L99 51 L97 55 L97 60 L102 66 L103 72 L114 78 L110 101 L115 105 L117 115 L120 108 L130 108 L137 113 L137 120 L132 128 L133 134 L134 127 L141 127 L144 119 L150 119 L151 129 L149 136 L141 147 L113 162 L110 166 L90 166 L75 172 L62 183 L51 199 L46 213 L45 227 L41 234 L33 260 L31 311 L24 328 L22 342 L14 359 L10 377 L9 427 L7 448 L5 453 L6 471 L0 506 L2 509 L3 518 L11 532 L19 536 L25 542 L35 546 L38 541 L34 534 L27 531 L25 524 L25 508 L27 504 L34 505 L36 524 L39 528 L43 528 L44 492 L41 479 L33 467 L33 451 L43 421 L62 388 L66 373 L67 357 L74 342 L75 333 L88 318 L95 301 L96 292 L101 286 L107 286 L117 297 L126 301 L126 308 L130 313 L130 318 L133 322 L133 329 L120 344 L117 350 L116 360 L102 372 L99 378 L89 387 L75 407 L65 428 L57 460 L57 487 L62 503 L62 517 L69 576 L76 607 L76 627 L71 652 L47 690 L39 717 L40 752 L49 802 L53 838 L52 861 L48 873 L50 893 L46 906 L46 916 L41 929 L42 933 L47 939 L65 942 L95 943 L100 940 L99 926 L90 909 L90 895 L88 889 L89 867 L86 856 L86 843 L95 801 L118 743 L123 693 L129 683 L135 678 L143 667 L149 653 L149 649 L158 641 L165 631 L174 611 L180 590 L184 587 L189 577 L195 577 L204 601 L219 630 L222 632 L227 662 L233 674 L233 692 L230 711 L230 736 L233 752 L239 766 L256 789 L279 834 L286 855 L289 870 L289 888 L283 907 L284 920 L288 924 L294 926 L337 925 L349 928 L367 937 L392 937 L396 939 L405 939 L412 937 L414 935 L414 930 L408 928 L400 922 L393 921 L381 915 L340 877 L333 863 L326 840 L322 818 L315 738 L310 716 L300 693 L300 679 L303 673 L303 661 L308 646 L306 625 L309 623 L313 615 L319 588 L320 543 L310 487 L304 468 L295 448 L295 412 L301 412 L331 452 L332 462 L330 466 L330 476 L336 491 L336 510 L330 515 L329 525 L334 526 L334 531 L342 530 L343 533 L345 533 L363 517 L364 501 L366 497 L366 491 L355 462 L353 444 L340 408 L332 366 L323 344 L314 331 L306 310 L304 280 L310 274 L315 263 L315 243 L306 224 L288 208 L286 197 L280 185 L269 172 L253 165 L228 164 L208 153 L205 153 L203 150 L203 138 L207 130 L227 130 L235 126 L235 115 L238 112 L239 96 L244 92 L243 88 L239 84 L239 76 L243 75 L239 57 L239 50 L241 48 L237 46 L235 36 L233 35 L230 27 L217 20 L201 19 L191 16 L171 16 L166 4 L158 0Z\"/></svg>"}};</script><script>(function(){
 var D=window.UGD, $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var KEY='ug_app2';   /* данные нового приложения; старый журнал (trenirovki_v1) не трогаем — переносим копию при первом запуске */
-window.UG_VER='1.3';
+window.UG_VER='1.4';
 /* 30.11.2026: запрет увеличения пальцами (щипок и двойной тап); прокрутка и пружинка iOS остаются */
 (function(){var d=document,o={passive:false},p=function(e){e.preventDefault()};try{d.documentElement.style.touchAction='pan-x pan-y'}catch(e){}
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){d.addEventListener(t,p,o)});
@@ -272,6 +314,7 @@ function home(){var d=nextW(),tw=thisWeek().length,pw=perWeek(),h='';
  h+='<div class="wc big" data-a="open" style="background-image:url('+(isCf()?CFPH[cnt('cf')%CFPH.length]:isOwn()?OWNPH[cnt('own')%OWNPH.length]:isFb()?FBPH[doneInWeek()%3]:(dayPhoto(d.t)||'cards/rec.jpg'))+')"><em class="tag">Рекомендуем</em><div class="wt"><b>'+esc(d.t)+'</b><span>'+(d.own?'Упражнения подберутся при старте · '+ownS().n+' упр.':(focus?'Главное: '+esc(focus[0])+' · ':'')+d.it.length+' упр.')+'</span></div><i class="arr">›</i></div>';
  var occ={};occ[d.t]=1;upcoming().forEach(function(t,i){var k=occ[t]||0;occ[t]=k+1;h+='<div class="wc" data-a="soon" style="background-image:url('+(isCf()?CFPH[(cnt('cf')+i+1)%CFPH.length]:isOwn()?OWNPH[(cnt('own')+i+1)%OWNPH.length]:isFb()?FBPH[(doneInWeek()+i+1)%3]:(dayPhoto(t,k)||CARDS[(S.log.length+i+1)%CARDS.length]))+')"><em class="tag gray">Дальше</em><div class="wt"><b>'+esc(t)+'</b><span>'+esc(progName())+'</span></div></div>'});
  h+='</div>';
+ h+='<div class="rf-ban" data-a="ref"><div><b>Приведи друга — '+refMax()+'</b><span>Делись ссылкой — друг получает бонус, а ты выплату</span></div><i class="ugca"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></i></div>';   /* 07.12.2026: баннер «Пригласи друга» */
  var last=S.log[S.log.length-1];
  if(last){h+='<div class="hh"><h2>Последняя</h2></div><div class="card row" data-a="tab" data-v="log"><div><b>'+esc(last.title)+'</b><br><span class="mut">'+new Date(last.d).getDate()+' '+MNR[new Date(last.d).getMonth()]+' · '+Math.max(1,Math.round(last.dur/60))+' мин</span></div><span>›</span></div>'}
  return h}
@@ -307,7 +350,7 @@ function progress(){var h='<div class="seg top2"><b data-a="pt" data-v="res" cla
  if(n<3)h+='<div class="card lock"><b>🔒</b><span>Сделай 3 тренировки, чтобы открыть оценку. Осталось: '+(3-n)+'</span></div>';
  else{var sc=lifts.reduce(function(a,l){return a+bestOf(l).b},0);h+='<div class="card"><div class="big0">'+sc+'<small> кг</small></div><span class="mut">Сумма расчётных максимумов в главных упражнениях</span></div>'}
  h+='<div class="hh"><h2>Главные упражнения</h2></div>';
- lifts.forEach(function(l){var b=bestOf(l),p=pic(l);h+='<div class="card fx"'+(p?' style="background-image:linear-gradient(90deg,#141418 55%,rgba(20,20,24,.6)),url('+p+')"':'')+'><span class="mut">'+esc(l)+'</span><div class="rowb"><small>Расчётный максимум на 1 раз</small></div><div class="big0">'+(b.b||'00')+'<small> кг</small></div>'+spark(b.pts)+'</div>'});
+ lifts.forEach(function(l){var b=bestOf(l),p=pic(l);h+='<div class="card fx"'+(p?' style="background-image:linear-gradient(90deg,var(--card) 55%,color-mix(in srgb,var(--card) 60%,transparent)),url('+p+')"':'')+'><span class="mut">'+esc(l)+'</span><div class="rowb"><small>Расчётный максимум на 1 раз</small></div><div class="big0">'+(b.b||'00')+'<small> кг</small></div>'+spark(b.pts)+'</div>'});
  h+='<div class="hh"><h2>Вес тела</h2></div><div class="card"><div class="big0">'+(S.bw.length?S.bw[S.bw.length-1].v:'00')+'<small> кг</small></div>'+spark(S.bw.map(function(x){return x.v}),'Записывай вес — здесь появится график')+'<div class="oadd"><input id="bwI" inputmode="decimal" placeholder="Сегодняшний вес, кг"><b data-a="bwadd">+</b></div></div>';
  return h}
 function food(){var w=S.g==='w',h='<div class="ttl">Питание</div>';
@@ -320,6 +363,24 @@ function food(){var w=S.g==='w',h='<div class="ttl">Питание</div>';
  day.forEach(function(m,k){var s=m.reduce(function(a,x){return a+x[1]},0);tot+=s;h+='<div class="card meal"><div class="row">'+(lab[k]||('Приём '+(k+1)))+'<span>'+s+' ккал</span></div>'+m.map(function(x){return '<div class="jr"><span>'+esc(x[0])+'</span><em>'+x[1]+'</em></div>'}).join('')+'</div>'});
  return h+'<div class="card row tot">Итого за день<span>'+tot+' ккал</span></div>'}
 function li(a,v,l,r){return '<div class="li" data-a="'+a+'"'+(v!=null?' data-v="'+v+'"':'')+'><span>'+l+'</span><em>'+r+' ›</em></div>'}
+/* 07.12.2026: «Пригласи друга» — как в UG Card. Бонусы деньгами, суммы владелец задаст позже: REFB[тариф] = {y: тебе ₽, f: другу ₽}; 0 — «скоро» */
+var REFB={m:{y:0,f:0},h:{y:0,f:0},y:{y:0,f:0}};
+function refCode(){if(!S.ref){S.ref='UG'+Math.random().toString(36).slice(2,7).toUpperCase();save()}return S.ref}
+function refLink(){return 'https://universalgym.github.io/?ref='+refCode()}
+function refMax(){var m=0;for(var k in REFB)m=Math.max(m,REFB[k].y||0);return m?'до '+m+' ₽':'получи бонус'}
+function refOpen(){var e=$('#ref');if(!e){e=document.createElement('div');e.id='ref';document.body.appendChild(e)}
+ var mx=0;for(var k in REFB)mx=Math.max(mx,REFB[k].y||0);
+ var faq=[['Что такое «Пригласи друга»?','Делишься своей ссылкой. Друг по ней оформляет подписку Universal Gym — он получает бонус, а ты выплату на свой баланс.'],['Когда зачисляется бонус?','Когда друг оплатит подписку по твоей ссылке. Бонус другу и выплата тебе приходят автоматически.'],['Как вывести деньги?','Нажми «Вывести» — когда на балансе появятся выплаты, их можно будет вывести.']];
+ var h='<div class="rft"><b class="rfx" data-a="refx">‹</b><span>Пригласи друга</span></div>';
+ h+='<div class="rf-hero"><div><b>'+(mx?'До '+mx+' ₽ за друга':'Бонус за друга')+'</b><span>Делись ссылкой — друг получает бонус, а ты выплату</span></div></div>';
+ h+='<div class="rf-h">Условия</div><div class="rf-row">'+[['m','1 месяц'],['h','6 месяцев'],['y','1 год']].map(function(x){var b=REFB[x[0]];return '<div class="rf-c"><b>'+x[1]+'</b><i>'+(b&&b.y?'Тебе '+b.y+' ₽'+(b.f?'<br>другу '+b.f+' ₽':''):'Скоро')+'</i></div>'}).join('')+'</div>';
+ h+='<div class="rf-h">3 простых шага</div><div class="box rf-steps"><div><img src="ref/s0.jpg" alt=""><span>Ты делишься ссылкой</span></div><b>→</b><div><img src="ref/s1.jpg" alt=""><span>Друг оформляет подписку</span></div><b>→</b><div><img src="ref/s2.jpg" alt=""><span>Ты получаешь выплату</span></div></div>';
+ h+='<div class="box"><div class="rf-bal"><div><span>Баланс</span><b>0 ₽</b></div><b class="rf-out" data-a="refout">Вывести</b></div><div class="rf-st"><div><b>0</b><span>Перешли по ссылке</span></div><div><b>0</b><span>Оформили подписку</span></div></div></div>';
+ h+='<div class="box" style="padding:2px 16px">'+faq.map(function(f){return '<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join('')+'</div>';
+ h+='<div class="rf-bot"><b class="go" data-a="refcp">Скопировать ссылку</b><b class="rf-qr" data-a="refqr" aria-label="QR-код ссылки"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2v2h-2zM18.5 18.5h2v2h-2zM14.5 18.5v2M18.5 14.5h2"/></svg></b></div>';
+ e.innerHTML=h;e.scrollTop=0;e.classList.add('on')}
+/* кто пришёл по чужой ссылке ?ref=… — код запоминается и уходит вместе с заявкой на оплату (поле rf) */
+(function(){try{var m=/[?&]ref=([A-Z0-9]{4,12})/i.exec(location.search);if(m&&!localStorage.getItem('ug_reffrom')&&m[1].toUpperCase()!==S.ref)localStorage.setItem('ug_reffrom',m[1].toUpperCase())}catch(e){}})();
 function plan(){var h='<div class="ttl">План</div>';
  h+='<div class="seg"><b data-a="g" data-v="m" class="gm '+(S.g==='m'?'on':'')+'"><i class="gi">♂︎</i> Men</b><b data-a="g" data-v="w" class="gw '+(S.g==='w'?'on':'')+'"><i class="gi">♀︎</i> Woman</b></div>';
  h+='<div class="li hl" data-a="psheet"><span>Программа</span><em>'+esc(progName())+' ›</em></div>';
@@ -332,6 +393,7 @@ function plan(){var h='<div class="ttl">План</div>';
  h+='<div class="li"><span>Вес, кг</span><input id="pKg" inputmode="decimal" value="'+esc(S.kg)+'" placeholder="—"></div>';
  h+='<div class="li"><span>Рост, см</span><input id="pCm" inputmode="numeric" value="'+esc(S.cm)+'" placeholder="—"></div></div>';
  h+='<h4>Травмы и ограничения</h4><div class="card"><div class="li tg" data-a="limt" data-v="back"><span><b>Спина и поясница</b><br><small class="mut">приседания → «колодец», становая, тяги в наклоне и тяга Т-грифа заменяются, скручивания и гиперэкстензии убираются</small></span><i class="sw'+(S.lim.c.indexOf('back')>=0?' on':'')+'"></i></div>'+(S.lim.c.length?'<b class="lnk" data-a="limx">Исключено упражнений: '+LIMLIST.length+' ›</b>':'')+'</div>';
+ h+='<h4>Тема</h4><div class="card"><div class="thm">'+UGTH.map(function(t,i){return '<b class="thc'+((S.th||0)===i?' sel':'')+'" data-a="th" data-v="'+i+'" style="background:'+t[1]+';box-shadow:inset 0 0 0 7px '+t[2]+'" aria-label="'+t[0]+'"></b>'}).join('')+'</div><p class="hint2" style="margin-top:12px">Выбрано: '+UGTH[S.th||0][0]+'</p></div>';   /* 07.12.2026: темы как в UG Card */
  h+='<h4>Подписка</h4><div class="card">'+subInfo()+'</div>';
  h+='<h4>Копия журнала</h4><div class="card"><p class="hint2" style="margin-bottom:12px">Сохрани журнал в файл, чтобы не потерять тренировки при смене телефона. Загрузить можно и файл из нынешнего приложения Universal Gym.</p><div class="two"><b class="go ghost" data-a="bkS">Сохранить файл</b><b class="go ghost" data-a="bkL">Загрузить файл</b></div><div class="bkm" id="bkm"></div><input type="file" id="bkf" accept=".json,application/json" hidden></div>';
  h+='<div class="card lst">'+li('share',null,'Поделиться приложением','')+li('reset',null,'Очистить журнал и настройки','')+'</div>';
@@ -371,7 +433,7 @@ document.body.setAttribute('data-gg',S.g==='w'?'w':'m');
 window.addEventListener('ugfoodpaid',function(){if(S.foodWant){S.food=S.foodWant;S.foodWant=null;save()}if(scr==='food'||scr==='plan')render()});
 
 /* ---- без интернета и автообновление (как в рабочем приложении) ---- */
-var BUILD='20261206213452';
+var BUILD='20261207054316';
 /* сервис-воркер (sw.js рабочего приложения): приложение, картинки и видео хранятся в телефоне и открываются без интернета. Только на своём сайте */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(function(){});
  navigator.serviceWorker.ready.then(function(r){setTimeout(function(){var u={},k;for(k in D.PICS)u['ex/'+(D.PICS[k]<10?'0':'')+D.PICS[k]+'.jpg']=1;for(k in D.PICSW)u['ex/w'+(D.PICSW[k]<10?'0':'')+D.PICSW[k]+'.jpg']=1;
@@ -416,6 +478,12 @@ document.addEventListener('click',function(ev){var t=ev.target.closest('[data-a]
  if(a==='limx'){var e2=$('#sheet');e2.innerHTML='<div class="sh"><div class="row"><b>Исключённые упражнения</b></div>'+LIMLIST.map(function(g){return '<div class="jr"><span>'+g[0]+'</span><em>→ '+g[1]+'</em></div>'}).join('')+'<b class="x" data-a="sx">Закрыть</b></div>';e2.classList.add('on');return}
  if(a==='buy'){if(window.ugLic){var L2=window.ugLic.get();window.ugLic.draw(L2.blk?'blocked':L2.mv?'moved':(L2.ok||L2.until)?'renew':'wait')}return}
  if(a==='restore'){if(window.ugLic)window.ugLic.draw('restore');return}
+ if(a==='ref'){refOpen();return}
+ if(a==='refx'){$('#ref').classList.remove('on');return}
+ if(a==='refcp'){var u=refLink();try{navigator.clipboard.writeText(u).then(function(){toast('Ссылка скопирована')},function(){toast(u)})}catch(x){toast(u)}return}
+ if(a==='refqr'){var e3=$('#sheet');e3.innerHTML='<div class="sh"><div class="row"><b>QR-код твоей ссылки</b></div><div class="rf-qrw">'+qrSVG(refLink())+'</div><p class="hint2" style="text-align:center">Друг наводит камеру — и открывает Universal Gym по твоей ссылке</p><b class="x" data-a="sx">Готово</b></div>';e3.classList.add('on');return}
+ if(a==='refout'){var e4=$('#sheet');e4.innerHTML='<div class="sh"><div class="row"><b>Вывод бонусов</b></div><p class="hint2">На балансе пока 0 ₽. Когда друзья оформят подписку по твоей ссылке, здесь появятся выплаты.</p><b class="x" data-a="sx">Понятно</b></div>';e4.classList.add('on');return}
+ if(a==='th'){S.th=+v;save();ugTheme(S.th);render();return}
  if(a==='bkS'){bkSave();return}
  if(a==='bkL'){$('#bkf').click();return}
  if(a==='share'){var u='https://universalgym.github.io/';if(navigator.share)navigator.share({title:'Universal Gym',url:u}).catch(function(){});else toast(u);return}
@@ -574,7 +642,7 @@ function draw(state){
   var cp=document.getElementById('licCp'),ph=document.getElementById('licPh'),er=document.getElementById('licEr'),x=document.getElementById('licX');
   if(x)x.onclick=function(){ov.hidden=true;cur=''};var pay=document.getElementById('licPay');function phBad(){var v=(ph.value||'').replace(/\D/g,'');er.textContent=v?t(16):t(33);ph.classList.add('bad');ph.focus()}if(pay)pay.onclick=function(e){var d=normPh(ph.value);if(!d){e.preventDefault();phBad();return}if(d!==L.ph){L.ph=d;save()}
     /* «Оплатить» сразу отправляет заявку продавцу и открывает приложение на время проверки */
-    var body=JSON.stringify({ph:L.ph,k:L.k,app:APP,pl:L.pl||'h',t:Date.now(),st:state,f:'',inv:window.ugInv(pay)});
+    var body=JSON.stringify({ph:L.ph,k:L.k,app:APP,pl:L.pl||'h',t:Date.now(),st:state,f:'',inv:window.ugInv(pay),rf:(function(){try{return localStorage.getItem('ug_reffrom')||''}catch(x){return ''}})()});
     if(LIC_CFG.req){try{if(!(navigator.sendBeacon&&navigator.sendBeacon(LIC_CFG.req,body)))fetch(LIC_CFG.req,{method:'POST',body:body,keepalive:true}).catch(function(){})}catch(x){}}
     if(TG){try{var fd=new FormData();fd.append('chat_id',TG.c);fd.append('text','Universal Gym '+(APP==='UW'?'Woman':'Men')+' — '+ttl(state)+'\n📱 +'+L.ph+'\n🔑 '+L.k+'\n📅 '+(plN()+' · '+plP()));fetch('https://api.telegram.org/bot'+TG.t+'/sendMessage',{method:'POST',body:fd,keepalive:true}).catch(function(){})}catch(x){}}
     if(LIC_CFG.provMs&&!L.pv&&!active()){L.prov=Date.now()+LIC_CFG.provMs;L.pv=1;save();wake(LIC_CFG.provMs)}
@@ -600,7 +668,7 @@ function draw(state){
       fetch('https://api.telegram.org/bot'+TG.t+'/'+md,{method:'POST',body:fd}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){try{var r=j.result,ph=r.photo;fid=ph&&ph.length?ph[ph.length-1].file_id:(r.document?r.document.file_id:'')}catch(x){}res()}else rej()},function(){navigator.onLine===false?rej():res()})}));
     Promise.all(jobs).then(function(){
       if(!LIC_CFG.req)return;
-      return fetch(LIC_CFG.req,{method:'POST',body:JSON.stringify({ph:L.ph,k:L.k,app:APP,pl:L.pl||'h',t:Date.now(),st:state,f:fid})}).then(function(r){if(!r.ok&&!TG)throw 0},function(){if(!TG)throw 0});
+      return fetch(LIC_CFG.req,{method:'POST',body:JSON.stringify({ph:L.ph,k:L.k,app:APP,pl:L.pl||'h',t:Date.now(),st:state,f:fid,rf:(function(){try{return localStorage.getItem('ug_reffrom')||''}catch(x){return ''}})()})}).then(function(r){if(!r.ok&&!TG)throw 0},function(){if(!TG)throw 0});
     }).then(okS,bad);
     function okS(){RC=null;start();
       if(state!=='restore'&&LIC_CFG.provMs&&!L.pv&&!active()){L.prov=Date.now()+LIC_CFG.provMs;L.pv=1;save();
@@ -744,24 +812,1285 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 })();
 </script><style id="licDark">/* окна покупки (#lic подписка, #licF питание) — в стиле нового интерфейса */
 html body #lic,html body #licF{background:rgba(0,0,0,.72)!important}
-html body #lic .lb,html body #licF .lb{background:#141418!important;color:#fff!important;border:1px solid #26262d!important;box-shadow:0 20px 60px rgba(0,0,0,.6)!important;font:italic 800 15px/1.3 -apple-system,"SF Pro Display",system-ui,sans-serif!important}
-html body #lic h3,html body #licF h3{color:#fff!important;font-size:19px!important}
-html body #lic p,html body #licF p{color:#a3a4b0!important}
-html body #lic input,html body #licF input{background:#0d0d10!important;border:1px solid #26262d!important;color:#fff!important;border-radius:12px!important;font:inherit!important}
-html body #lic .lpl button,html body #licF .lpl button{background:#0d0d10!important;border:1px solid #26262d!important;color:#c9cad4!important;box-shadow:none!important;font:inherit!important}
+html body #lic .lb,html body #licF .lb{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--sec2)!important;box-shadow:0 20px 60px rgba(0,0,0,.6)!important;font:italic 800 15px/1.3 -apple-system,"SF Pro Display",system-ui,sans-serif!important}
+html body #lic h3,html body #licF h3{color:var(--ink)!important;font-size:19px!important}
+html body #lic p,html body #licF p{color:var(--mut)!important}
+html body #lic input,html body #licF input{background:var(--inp)!important;border:1px solid var(--sec2)!important;color:var(--ink)!important;border-radius:12px!important;font:inherit!important}
+html body #lic .lpl button,html body #licF .lpl button{background:var(--inp)!important;border:1px solid var(--sec2)!important;color:var(--mut2)!important;box-shadow:none!important;font:inherit!important}
 html body #lic .lpl button::before,html body #lic .lpl button::after{display:none!important}
-html body #lic .lpl button.on,html body #licF .lpl button.on{background:#1d1418!important;border-color:#d4566e!important;color:#fff!important}
-html body #lic .lpl button b,html body #licF .lpl button b{color:#fff!important}
+html body #lic .lpl button.on,html body #licF .lpl button.on{background:color-mix(in srgb,#aa3a50 16%,var(--card))!important;border-color:#d4566e!important;color:var(--ink)!important}
+html body #lic .lpl button b,html body #licF .lpl button b{color:var(--ink)!important}
 html body #lic a.lbt.b1,html body #lic button.b1,html body #licF a.lbt.b1,html body #licF button.b1{background:#aa3a50!important;border:1px solid #d4566e!important;color:#fff!important;box-shadow:none!important;font:inherit!important;font-size:17px!important}
 html body #lic a.lbt.b1::before,html body #lic a.lbt.b1::after,html body #licF a.lbt.b1::after{display:none!important}
-html body #lic .b3,html body #licF .b3{background:#1c1c22!important;border:1px solid #2c2c33!important;color:#c9cad4!important;box-shadow:none!important;font:inherit!important}
-html body #lic .lvpn,html body #licF .lvpn,html body #lic .lvpn a,html body #licF .lvpn a{color:#9799a8!important}
-html body #lic .lk,html body #licF .lk{background:#0d0d10!important;border-color:#d4566e!important;color:#fff!important}
+html body #lic .b3,html body #licF .b3{background:var(--sec)!important;border:1px solid var(--sec2)!important;color:var(--mut2)!important;box-shadow:none!important;font:inherit!important}
+html body #lic .lvpn,html body #licF .lvpn,html body #lic .lvpn a,html body #licF .lvpn a{color:var(--mut)!important}
+html body #lic .lk,html body #licF .lk{background:var(--inp)!important;border-color:#d4566e!important;color:var(--ink)!important}
 html body #ugIns{background:rgba(0,0,0,.72)!important}
-html body #ugIns .ib{background:#141418!important;border:1px solid #26262d!important;box-shadow:0 20px 60px rgba(0,0,0,.6)!important;color:#fff!important;font:italic 800 15px/1.3 -apple-system,"SF Pro Display",system-ui,sans-serif!important}
-html body #ugIns h3{color:#fff!important}html body #ugIns p{color:#a3a4b0!important}
-html body #ugIns li{background:#0d0d10!important;border:1px solid #26262d!important;box-shadow:none!important;color:#fff!important}
+html body #ugIns .ib{background:var(--card)!important;border:1px solid var(--sec2)!important;box-shadow:0 20px 60px rgba(0,0,0,.6)!important;color:var(--ink)!important;font:italic 800 15px/1.3 -apple-system,"SF Pro Display",system-ui,sans-serif!important}
+html body #ugIns h3{color:var(--ink)!important}html body #ugIns p{color:var(--mut)!important}
+html body #ugIns li{background:var(--inp)!important;border:1px solid var(--sec2)!important;box-shadow:none!important;color:var(--ink)!important}
 html body #ugIns b.n{background:#aa3a50!important;box-shadow:none!important;color:#fff!important}
 html body #ugIns button.ok{background:#aa3a50!important;border:1px solid #d4566e!important;box-shadow:none!important;color:#fff!important;font:inherit!important}
 html body #ugIns button.ok::after,html body #ugIns button.ok::before{display:none!important}
-</style></body></html>
+</style><script>/* 07.12.2026: QR для ссылки «Пригласи друга» (как в UG Card) */
+/* QRCode for JavaScript — Kazuhiko Arase, MIT/Apache (from qrcode-terminal, Apache-2.0) */
+var UGQR = (() => { const M = {};
+(() => {
+M.QRMode = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+})();
+(() => {
+M.QRErrorCorrectLevel = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+})();
+(() => {
+M.QRMaskPattern = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+})();
+(() => {
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+M.QRMath = QRMath;
+
+})();
+(() => {
+var QRMath = M.QRMath;
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+M.QRPolynomial = QRPolynomial;
+
+})();
+(() => {
+var QRMode = M.QRMode;
+var QRPolynomial = M.QRPolynomial;
+var QRMath = M.QRMath;
+var QRMaskPattern = M.QRMaskPattern;
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+M.QRUtil = QRUtil;
+
+})();
+(() => {
+var QRMode = M.QRMode;
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+M.QR8bitByte = QR8bitByte;
+
+})();
+(() => {
+var QRErrorCorrectLevel = M.QRErrorCorrectLevel;
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+M.QRRSBlock = QRRSBlock;
+
+})();
+(() => {
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+M.QRBitBuffer = QRBitBuffer;
+
+})();
+(() => {
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = M.QR8bitByte;
+var QRUtil = M.QRUtil;
+var QRPolynomial = M.QRPolynomial;
+var QRRSBlock = M.QRRSBlock;
+var QRBitBuffer = M.QRBitBuffer;
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+M.index = QRCode;
+
+})();
+return M.index; })();
+function qrSVG(txt){var q=new UGQR(-1,0);q.addData(txt);q.make();var n=q.getModuleCount(),r="";for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))r+="M"+(x+2)+" "+(y+2)+"h1v1h-1z";return '<svg viewBox="0 0 '+(n+4)+' '+(n+4)+'" width="220" height="220" shape-rendering="crispEdges" style="background:#fff;border-radius:14px"><path d="'+r+'" fill="#000"/></svg>'}
+</script>
+</body></html>
