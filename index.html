@@ -324,7 +324,7 @@ function openWork(){var d=S.prog==='own'?genOwn():nextW();if(!d||!d.it.length){t
  S.cur={p:S.prog,fb:S.prog==='arn'&&S.arnMode==='fb',pn:progName(),t:d.t,note:d.note||'',t0:0,items:d.it.map(function(x){return{n:x[0],s:x[1],nw:x[3]?1:0,sets:setsOf(x[1]).map(function(r){return{w:'',r:'',p:r,ok:0}})}})};save();go('work')}
 function work(){var c=S.cur;if(!c)return home();var h='<div class="wsub"><span class="back" data-a="back">‹ Назад</span> · '+esc(c.pn)+'</div><div class="wtitle">'+esc(c.t)+'</div><div class="wsub">'+c.items.length+' '+plural(c.items.length,'упражнение','упражнения','упражнений')+'</div>';
  if(c.note)h+='<div class="note">'+esc(c.note)+'</div>';
- h+=c.t0?'<div class="run"><div><span>Идёт тренировка</span><b id="clk">00:00</b></div><b class="go fin" data-a="fin">Завершить</b></div>':'<b class="go" data-a="start" style="margin-bottom:16px">▶ Начать тренировку</b>';
+ h+=c.t0?'<div class="run"><div><span>Идёт тренировка</span><b id="clk">00:00</b></div><b class="go fin" data-a="fin">Завершить</b></div><b class="go ghost" data-a="cnl" style="margin:-6px 0 16px">Отмена</b>':'<b class="go" data-a="start" style="margin-bottom:16px">▶ Начать тренировку</b>';
  h+='<div class="card wl">';c.items.forEach(function(it,k){var p=pic(it.n);
   h+='<div class="ex">'+(p?'<img src="'+p+'" loading="lazy" data-a="zoom" data-v="'+p+'">':'<div class="noimg"></div>')+'<div class="n"><b>'+esc(it.n)+'</b><span>'+esc(it.s)+'</span></div><div class="k">прошлый раз<br>'+esc(lastOf(it.n))+'</div></div>';
   h+='<div class="sets">'+it.sets.map(function(s,j){return '<i data-a="set" data-v="'+k+'_'+j+'" class="'+(s.ok?'ok':'')+'">'+(s.ok?(s.w?esc(s.w)+'<small>×'+esc(s.r)+'</small>':esc(s.r)):'<em>'+(s.p||'—')+'</em>')+'</i>'}).join('')+'</div>'});
@@ -497,7 +497,7 @@ document.body.setAttribute('data-gg',S.g==='w'?'w':'m');
 window.addEventListener('ugfoodpaid',function(){if(S.foodWant){S.food=S.foodWant;S.foodWant=null;save()}if(scr==='food'||scr==='plan')render()});
 
 /* ---- без интернета и автообновление (как в рабочем приложении) ---- */
-var BUILD='20261208153000';
+var BUILD='20261215154000';
 /* сервис-воркер (sw.js рабочего приложения): приложение, картинки и видео хранятся в телефоне и открываются без интернета. Только на своём сайте */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(function(){});
  navigator.serviceWorker.ready.then(function(r){setTimeout(function(){var u={},k;for(k in D.PICS)u['ex/'+(D.PICS[k]<10?'0':'')+D.PICS[k]+'.jpg']=1;for(k in D.PICSW)u['ex/w'+(D.PICSW[k]<10?'0':'')+D.PICSW[k]+'.jpg']=1;
@@ -531,6 +531,7 @@ document.addEventListener('click',function(ev){var t=ev.target.closest('[data-a]
  if(a==='set'){if(!S.cur.t0){window.startW();if(!S.cur||!S.cur.t0)return}var p=v.split('_');sheet(+p[0],+p[1]);return}
  if(a==='sok'||a==='sclr'){var q=v.split('_'),s=S.cur.items[+q[0]].sets[+q[1]];if(a==='sok'){var W=$('#sW'),R=$('#sR');s.w=W?W.value.trim():'';s.r=R.value.trim()||s.p;s.ok=1;startRest(S.cur.p==='cf'||S.cur.p==='wcf'?30:90)}else{s.ok=0;s.w='';s.r=''}save();$('#sheet').classList.remove('on');render();return}
  if(a==='sx'){$('#sheet').classList.remove('on');return}
+ if(a==='cnl'){var c=S.cur;if(!c)return;c.t0=0;c.items.forEach(function(it){it.sets.forEach(function(s){s.w='';s.r='';s.ok=0})});save();clearInterval(rest);$('#rest').classList.remove('on');render();window.scrollTo(0,0);toast('Тренировка отменена');return}
  if(a==='fin'){var c=S.cur,done=c.items.some(function(it){return it.sets.some(function(s){return s.ok})});if(!done){if(t.dataset.c){S.cur=null;save();go('home');toast('Тренировка отменена');return}t.dataset.c=1;t.textContent='Ничего не отмечено. Выйти?';return}
   S.log.push({d:Date.now(),p:c.p,fb:c.fb,title:c.pn+' · '+c.t,dur:Math.round((Date.now()-c.t0)/1000),items:c.items});S.cur=null;save();clearInterval(rest);$('#rest').classList.remove('on');go('log');toast('Тренировка сохранена 💪');return}
  if(a==='jdel'){if(!t.dataset.c){t.dataset.c=1;t.textContent='Точно удалить? Нажми ещё раз';return}S.log.splice(+v,1);save();render();return}
