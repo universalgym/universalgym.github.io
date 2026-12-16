@@ -46,7 +46,7 @@ h4{font-size:13px;color:var(--mut);margin-bottom:10px}
 .go.ghost{background:var(--sec);border-color:var(--sec2);font-size:16px;padding:14px;color:var(--ink)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}.row span{color:var(--mut);font-size:13px;text-align:right}
 .ex{display:flex;gap:12px;align-items:center;padding:12px 0 8px;border-top:1px solid var(--sec)}.wl .ex:first-child{border-top:0}
-.ex img,.noimg{width:58px;height:58px;border-radius:14px;object-fit:cover;background:#222;flex:0 0 auto}
+.ex img,.ex video,.noimg{width:58px;height:58px;border-radius:14px;object-fit:cover;background:#222;flex:0 0 auto}
 .ex .n{flex:1;min-width:0}.ex .n b{display:block;font-size:15px}.ex .n span{color:var(--mut);font-size:12px}
 .ex .k{color:var(--mut);font-size:12px;text-align:right;max-width:34%}
 .sets{display:flex;gap:6px;margin:2px 0 8px 70px}.sets i{flex:1;min-width:0;text-align:center;background:var(--inp);border:1px solid var(--sec2);border-radius:10px;padding:9px 0;font-size:14px;color:var(--ink);font-style:italic}
@@ -80,7 +80,7 @@ input{font:inherit;color:var(--ink);background:var(--inp);border:1px solid var(-
 #sheet{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .2s}
 #sheet.on{opacity:1;pointer-events:auto}#sheet .sh{width:100%;max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--sec2);border-bottom:0;border-radius:22px 22px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 18px)}
 #sheet .row{margin-bottom:14px}#sheet .x{display:block;text-align:center;color:var(--mut);padding:12px 0 0;font-size:14px}
-#zoom{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.85);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}#zoom.on{opacity:1;pointer-events:auto}#zoom img{max-width:88vw;max-height:70vh;border-radius:18px}
+#zoom{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.85);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}#zoom.on{opacity:1;pointer-events:auto}#zoom img,#zoom video{max-width:88vw;max-height:70vh;border-radius:18px}#zoom video{width:88vw;max-width:520px;height:auto;aspect-ratio:1/1;object-fit:cover}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translate(-50%,-150%);z-index:99;background:var(--sec2);color:var(--ink);padding:10px 16px;border-radius:14px;font-size:14px;transition:transform .25s;white-space:nowrap}#toast.on{transform:translate(-50%,0)}
 #spl{position:fixed;inset:0;z-index:2147483600;background:#000 url(splash/intro.jpg) center/cover;transition:opacity .45s}#spl.out{opacity:0;pointer-events:none}
 #spl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -202,6 +202,8 @@ var S={g:'m',prog:'arn',arnMode:'split',log:[],kg:'',cm:'',cur:null,food:null,fd
 try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)for(var k in o)S[k]=o[k]}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* 16.12.2026: анимированные картинки (видео-петли из Canva) — пока только мужские: ex/v/NN.mp4 + кадр ex/v/NN.jpg */
+var VID={'01':1,'03':1,'18':1,'21':1,'24':1};function vidOf(p){var m=/^ex\/(\d+)\.jpg$/.exec(p||'');return m&&VID[m[1]]?'ex/v/'+m[1]:''}
 function pic(n){var w=S.g==='w';var P=w&&D.PICSW[n]?D.PICSW[n]:D.PICS[n];if(!P)return '';var f=(w&&D.PICSW[n]?'w':'')+(P<10?'0':'')+P;return 'ex/'+f+'.jpg'}
 var PR={m:[['arn','6 дней · сплит','Тренировка Арни'],['bp','сила · 5 этапов','Жми 180 кг'],['cf','интервалы','CrossFit MMA'],['own','как хочешь','Своя тренировка']],
         w:[['slim','4 дня в зале','Стройное тело'],['wcf','интервалы','CrossFit'],['own','как хочешь','Своя тренировка'],['home','резинки, дома','Тренировка дома']]};
@@ -330,7 +332,7 @@ function work(){var c=S.cur;if(!c)return home();var h='<div class="wsub"><span c
  if(c.note)h+='<div class="note">'+esc(c.note)+'</div>';
  h+=c.t0?'<div class="run"><div><span>Идёт тренировка</span><b id="clk">00:00</b></div><b class="go fin" data-a="fin">Завершить</b></div><b class="go ghost" data-a="cnl" style="margin:-6px 0 16px">Отмена</b>':'<b class="go" data-a="start" style="margin-bottom:16px">▶ Начать тренировку</b>';
  h+='<div class="card wl">';c.items.forEach(function(it,k){var p=pic(it.n);
-  h+='<div class="ex">'+(p?'<img src="'+p+'" loading="lazy" data-a="zoom" data-v="'+p+'">':'<div class="noimg"></div>')+'<div class="n"><b>'+esc(it.n)+'</b><span>'+esc(it.s)+'</span><span class="pbar"><i style="width:'+Math.round(it.sets.filter(function(s){return s.ok}).length/Math.max(1,it.sets.length)*100)+'%"></i></span></div><div class="k">прошлый раз<br>'+esc(lastOf(it.n))+'</div></div>';
+  var vv=vidOf(p);h+='<div class="ex">'+(vv?'<video src="'+vv+'.mp4" poster="'+vv+'.jpg" autoplay muted loop playsinline preload="auto" data-a="zoom" data-v="'+p+'"></video>':p?'<img src="'+p+'" loading="lazy" data-a="zoom" data-v="'+p+'">':'<div class="noimg"></div>')+'<div class="n"><b>'+esc(it.n)+'</b><span>'+esc(it.s)+'</span><span class="pbar"><i style="width:'+Math.round(it.sets.filter(function(s){return s.ok}).length/Math.max(1,it.sets.length)*100)+'%"></i></span></div><div class="k">прошлый раз<br>'+esc(lastOf(it.n))+'</div></div>';
   var nx=-1;it.sets.some(function(s,j){if(!s.ok){nx=j;return true}});
   h+='<div class="sets">'+it.sets.map(function(s,j){return '<i data-a="set" data-v="'+k+'_'+j+'" class="'+(s.ok?'ok':(j===nx?'nx':''))+'">'+(s.ok?(s.w?esc(s.w)+'<small>×'+esc(s.r)+'</small>':esc(s.r)):'<em>'+(s.p||'—')+'</em>')+'</i>'}).join('')+'</div>'});
  return h+'</div>'}
@@ -502,10 +504,10 @@ document.body.setAttribute('data-gg',S.g==='w'?'w':'m');
 window.addEventListener('ugfoodpaid',function(){if(S.foodWant){S.food=S.foodWant;S.foodWant=null;save()}if(scr==='food'||scr==='plan')render()});
 
 /* ---- без интернета и автообновление (как в рабочем приложении) ---- */
-var BUILD='20261216155500';
+var BUILD='20261216191500';
 /* сервис-воркер (sw.js рабочего приложения): приложение, картинки и видео хранятся в телефоне и открываются без интернета. Только на своём сайте */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(function(){});
- navigator.serviceWorker.ready.then(function(r){setTimeout(function(){var u={},k;for(k in D.PICS)u['ex/'+(D.PICS[k]<10?'0':'')+D.PICS[k]+'.jpg']=1;for(k in D.PICSW)u['ex/w'+(D.PICSW[k]<10?'0':'')+D.PICSW[k]+'.jpg']=1;
+ navigator.serviceWorker.ready.then(function(r){setTimeout(function(){var u={},k;for(k in D.PICS)u['ex/'+(D.PICS[k]<10?'0':'')+D.PICS[k]+'.jpg']=1;for(k in D.PICSW)u['ex/w'+(D.PICSW[k]<10?'0':'')+D.PICSW[k]+'.jpg']=1;for(k in VID){u['ex/v/'+k+'.mp4']=1;u['ex/v/'+k+'.jpg']=1}
   CARDS.concat(OWNPH,CFPH,FBPH,['cards/bp1.jpg','cards/bp2.jpg','cards/bp3.jpg']).forEach(function(x){u[x]=1});var w=r.active||navigator.serviceWorker.controller;if(w)w.postMessage({t:'pre',urls:Object.keys(u).map(function(x){return new URL(x,location.href).href})})},3000)})}}catch(e){}
 /* автообновление: раз в 30 секунд проверяем version.json; новую версию ставим сразу, но не во время тренировки и не пока человек что-то вписывает */
 var lastChk=0;
@@ -559,7 +561,7 @@ document.addEventListener('click',function(ev){var t=ev.target.closest('[data-a]
  if(a==='bkL'){$('#bkf').click();return}
  if(a==='share'){var u='https://universalgym.github.io/';if(navigator.share)navigator.share({title:'Universal Gym',url:u}).catch(function(){});else toast(u);return}
  if(a==='reset'){if(!t.dataset.c){t.dataset.c=1;t.querySelector('span').textContent='Точно очистить? Нажми ещё раз';return}try{localStorage.removeItem(KEY)}catch(e){}location.reload();return}
- if(a==='zoom'){var z=$('#zoom');z.innerHTML='<img src="'+v+'">';z.classList.add('on');return}
+ if(a==='zoom'){var z=$('#zoom'),zv=vidOf(v);z.innerHTML=zv?'<video src="'+zv+'.mp4" poster="'+zv+'.jpg" autoplay muted loop playsinline></video>':'<img src="'+v+'">';z.classList.add('on');return}
  if(a==='zx'){$('#zoom').classList.remove('on');return}
  if(a==='rskip'){clearInterval(rest);$('#rest').classList.remove('on');return}
 });
