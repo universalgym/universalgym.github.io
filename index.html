@@ -51,6 +51,8 @@ h4{font-size:13px;color:var(--mut);margin-bottom:10px}
 .ex .k{color:var(--mut);font-size:12px;text-align:right;max-width:34%}
 .sets{display:flex;gap:6px;margin:2px 0 8px 70px}.sets i{flex:1;min-width:0;text-align:center;background:var(--inp);border:1px solid var(--sec2);border-radius:10px;padding:9px 0;font-size:14px;color:var(--ink);font-style:italic}
 .sets i em{color:var(--mut)}.sets i small{font-size:11px;color:#f3c9d2}.sets i.ok{background:#aa3a50;border-color:#d4566e}
+.ex .n .pbar{display:block;height:3px;border-radius:2px;background:var(--inp);margin-top:6px;overflow:hidden;max-width:160px}.ex .n .pbar i{display:block;height:100%;background:#aa3a50;border-radius:2px;transition:width .3s}
+.sets i.nx{background:rgba(170,58,80,.22);border-color:#d4566e}
 .wtitle{font-size:26px;line-height:1.1;margin:2px 0 4px}.wsub{color:var(--mut);font-size:13px;margin-bottom:12px}.back{color:#d4566e}
 .run{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 16px;margin-bottom:16px;position:sticky;top:6px;z-index:5}
 .run div{flex:1}.run span{color:var(--mut);font-size:12px;display:block}.run b#clk{font-size:24px}.run .go{width:auto;padding:12px 16px;font-size:15px}
@@ -68,7 +70,7 @@ h4{font-size:13px;color:var(--mut);margin-bottom:10px}
 input{font:inherit;color:var(--ink);background:var(--inp);border:1px solid var(--sec2);border-radius:12px;padding:11px 12px;width:100%;outline:none;font-size:16px}input:focus{border-color:#d4566e}
 .two{display:flex;gap:10px;margin-bottom:12px}.two label{flex:1;color:var(--mut);font-size:12px}.two input{margin-top:6px}
 .ver{color:var(--mut);font-size:12px;text-align:center;margin-top:8px}
-#tab{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--sec);padding:9px 0 calc(env(safe-area-inset-bottom,0px) + 8px)}
+#tab{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--sec);padding:14px 0 calc(max(env(safe-area-inset-bottom,0px) - 12px,0px) + 8px)}
 #tab button{all:unset;display:flex;flex-direction:column;align-items:center;gap:3px;font:italic 800 11px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif;color:var(--mut);padding:2px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #tab button.on{color:var(--ink)}#tab button.on svg{color:#d4566e}#tab svg{width:23px;height:23px}
 #rest{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);z-index:60;display:flex;align-items:center;gap:12px;background:color-mix(in srgb,#aa3a50 16%,var(--card));border:1px solid #d4566e;border-radius:16px;padding:12px 16px;transform:translateY(30px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s,opacity .25s,visibility .25s}
@@ -326,8 +328,9 @@ function work(){var c=S.cur;if(!c)return home();var h='<div class="wsub"><span c
  if(c.note)h+='<div class="note">'+esc(c.note)+'</div>';
  h+=c.t0?'<div class="run"><div><span>Идёт тренировка</span><b id="clk">00:00</b></div><b class="go fin" data-a="fin">Завершить</b></div><b class="go ghost" data-a="cnl" style="margin:-6px 0 16px">Отмена</b>':'<b class="go" data-a="start" style="margin-bottom:16px">▶ Начать тренировку</b>';
  h+='<div class="card wl">';c.items.forEach(function(it,k){var p=pic(it.n);
-  h+='<div class="ex">'+(p?'<img src="'+p+'" loading="lazy" data-a="zoom" data-v="'+p+'">':'<div class="noimg"></div>')+'<div class="n"><b>'+esc(it.n)+'</b><span>'+esc(it.s)+'</span></div><div class="k">прошлый раз<br>'+esc(lastOf(it.n))+'</div></div>';
-  h+='<div class="sets">'+it.sets.map(function(s,j){return '<i data-a="set" data-v="'+k+'_'+j+'" class="'+(s.ok?'ok':'')+'">'+(s.ok?(s.w?esc(s.w)+'<small>×'+esc(s.r)+'</small>':esc(s.r)):'<em>'+(s.p||'—')+'</em>')+'</i>'}).join('')+'</div>'});
+  h+='<div class="ex">'+(p?'<img src="'+p+'" loading="lazy" data-a="zoom" data-v="'+p+'">':'<div class="noimg"></div>')+'<div class="n"><b>'+esc(it.n)+'</b><span>'+esc(it.s)+'</span><span class="pbar"><i style="width:'+Math.round(it.sets.filter(function(s){return s.ok}).length/Math.max(1,it.sets.length)*100)+'%"></i></span></div><div class="k">прошлый раз<br>'+esc(lastOf(it.n))+'</div></div>';
+  var nx=-1;it.sets.some(function(s,j){if(!s.ok){nx=j;return true}});
+  h+='<div class="sets">'+it.sets.map(function(s,j){return '<i data-a="set" data-v="'+k+'_'+j+'" class="'+(s.ok?'ok':(j===nx?'nx':''))+'">'+(s.ok?(s.w?esc(s.w)+'<small>×'+esc(s.r)+'</small>':esc(s.r)):'<em>'+(s.p||'—')+'</em>')+'</i>'}).join('')+'</div>'});
  return h+'</div>'}
 function journal(){var L=S.log,h='<div class="ttl">'+(S.name?esc(S.name):'Журнал')+'</div>';
  h+='<div class="card g4"><div><span>Тренировки</span><b>'+L.length+'</b></div><div><span>Рекорд жима</span><b>'+(bestOf('Жим штанги лёжа').b||'—')+(bestOf('Жим штанги лёжа').b?'<small> кг</small>':'')+'</b></div><div><span>Цель на неделю</span><b>'+thisWeek().length+'/'+S.wg+'<small> дн.</small></b></div><div><span>Серия</span><b>'+streakW()+'<small> нед.</small></b></div></div>';
@@ -497,7 +500,7 @@ document.body.setAttribute('data-gg',S.g==='w'?'w':'m');
 window.addEventListener('ugfoodpaid',function(){if(S.foodWant){S.food=S.foodWant;S.foodWant=null;save()}if(scr==='food'||scr==='plan')render()});
 
 /* ---- без интернета и автообновление (как в рабочем приложении) ---- */
-var BUILD='20261215154000';
+var BUILD='20261216124500';
 /* сервис-воркер (sw.js рабочего приложения): приложение, картинки и видео хранятся в телефоне и открываются без интернета. Только на своём сайте */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(function(){});
  navigator.serviceWorker.ready.then(function(r){setTimeout(function(){var u={},k;for(k in D.PICS)u['ex/'+(D.PICS[k]<10?'0':'')+D.PICS[k]+'.jpg']=1;for(k in D.PICSW)u['ex/w'+(D.PICSW[k]<10?'0':'')+D.PICSW[k]+'.jpg']=1;
