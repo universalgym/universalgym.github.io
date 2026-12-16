@@ -70,8 +70,10 @@ h4{font-size:13px;color:var(--mut);margin-bottom:10px}
 input{font:inherit;color:var(--ink);background:var(--inp);border:1px solid var(--sec2);border-radius:12px;padding:11px 12px;width:100%;outline:none;font-size:16px}input:focus{border-color:#d4566e}
 .two{display:flex;gap:10px;margin-bottom:12px}.two label{flex:1;color:var(--mut);font-size:12px}.two input{margin-top:6px}
 .ver{color:var(--mut);font-size:12px;text-align:center;margin-top:8px}
-#tab{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--sec);padding:14px 0 calc(max(env(safe-area-inset-bottom,0px) - 12px,0px) + 8px)}
-#tab button{all:unset;display:flex;flex-direction:column;align-items:center;gap:3px;font:italic 800 11px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif;color:var(--mut);padding:2px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tab{position:fixed;left:10px;right:10px;bottom:calc(max(env(safe-area-inset-bottom,0px) - 12px,0px) + 8px);z-index:50;display:flex;justify-content:space-between;gap:2px;background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.1);border-radius:34px;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#tab button{all:unset;display:flex;flex-direction:column;align-items:center;gap:3px;font:italic 800 11px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif;color:var(--mut);padding:7px 8px 6px;flex:1 1 auto;min-width:0;border-radius:28px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s}
+#tab button.on{background:rgba(212,86,110,.2)}
+@media (max-width:359px){#tab button{padding:7px 4px 6px}#tab button span{font-size:10px}}
 #tab button.on{color:var(--ink)}#tab button.on svg{color:#d4566e}#tab svg{width:23px;height:23px}
 #rest{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);z-index:60;display:flex;align-items:center;gap:12px;background:color-mix(in srgb,#aa3a50 16%,var(--card));border:1px solid #d4566e;border-radius:16px;padding:12px 16px;transform:translateY(30px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s,opacity .25s,visibility .25s}
 #rest.on{transform:none;opacity:1;visibility:visible;pointer-events:auto}#rest span{color:#e7a3b1;font-size:13px}#rest b{flex:1;font-size:22px}#rest em{color:#d4566e;font-size:13px}
@@ -134,7 +136,7 @@ input{font:inherit;color:var(--ink);background:var(--inp);border:1px solid var(-
 @media (min-width:560px){
  body{padding-right:84px;padding-bottom:20px}
  #tab{left:auto;right:12px;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;gap:6px;width:62px;padding:10px 0;border:1px solid var(--line);border-radius:31px;background:color-mix(in srgb,var(--card) 92%,transparent)}
- #tab button{padding:8px 0;width:100%}#tab button span{font-size:9px}
+ #tab button{padding:8px 0;width:100%;flex:none;border-radius:22px}#tab button span{font-size:9px}
  .top{padding-right:96px}
  .wc{flex-basis:46%}.wc.big{flex-basis:62%}
  #rest{bottom:20px;right:96px}
@@ -500,7 +502,7 @@ document.body.setAttribute('data-gg',S.g==='w'?'w':'m');
 window.addEventListener('ugfoodpaid',function(){if(S.foodWant){S.food=S.foodWant;S.foodWant=null;save()}if(scr==='food'||scr==='plan')render()});
 
 /* ---- без интернета и автообновление (как в рабочем приложении) ---- */
-var BUILD='20261216124500';
+var BUILD='20261216154500';
 /* сервис-воркер (sw.js рабочего приложения): приложение, картинки и видео хранятся в телефоне и открываются без интернета. Только на своём сайте */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(function(){});
  navigator.serviceWorker.ready.then(function(r){setTimeout(function(){var u={},k;for(k in D.PICS)u['ex/'+(D.PICS[k]<10?'0':'')+D.PICS[k]+'.jpg']=1;for(k in D.PICSW)u['ex/w'+(D.PICSW[k]<10?'0':'')+D.PICSW[k]+'.jpg']=1;
