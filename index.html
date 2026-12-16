@@ -202,8 +202,8 @@ var S={g:'m',prog:'arn',arnMode:'split',log:[],kg:'',cm:'',cur:null,food:null,fd
 try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)for(var k in o)S[k]=o[k]}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-/* 16.12.2026: анимированные картинки (видео-петли из Canva) — пока только мужские: ex/v/NN.mp4 + кадр ex/v/NN.jpg */
-var VID={'01':1,'03':1,'18':1,'21':1,'24':1};function vidOf(p){var m=/^ex\/(\d+)\.jpg$/.exec(p||'');return m&&VID[m[1]]?'ex/v/'+m[1]:''}
+/* 16.12.2026: анимированные картинки (видео-петли из Canva) — пока только мужские: ex/v2/NN.mp4 + кадр ex/v2/NN.jpg (v2 — 720×720, лучше качество) */
+var VID={'01':1,'03':1,'18':1,'21':1,'24':1};function vidOf(p){var m=/^ex\/(\d+)\.jpg$/.exec(p||'');return m&&VID[m[1]]?'ex/v2/'+m[1]:''}
 function pic(n){var w=S.g==='w';var P=w&&D.PICSW[n]?D.PICSW[n]:D.PICS[n];if(!P)return '';var f=(w&&D.PICSW[n]?'w':'')+(P<10?'0':'')+P;return 'ex/'+f+'.jpg'}
 var PR={m:[['arn','6 дней · сплит','Тренировка Арни'],['bp','сила · 5 этапов','Жми 180 кг'],['cf','интервалы','CrossFit MMA'],['own','как хочешь','Своя тренировка']],
         w:[['slim','4 дня в зале','Стройное тело'],['wcf','интервалы','CrossFit'],['own','как хочешь','Своя тренировка'],['home','резинки, дома','Тренировка дома']]};
@@ -504,10 +504,10 @@ document.body.setAttribute('data-gg',S.g==='w'?'w':'m');
 window.addEventListener('ugfoodpaid',function(){if(S.foodWant){S.food=S.foodWant;S.foodWant=null;save()}if(scr==='food'||scr==='plan')render()});
 
 /* ---- без интернета и автообновление (как в рабочем приложении) ---- */
-var BUILD='20261216191500';
+var BUILD='20261216193000';
 /* сервис-воркер (sw.js рабочего приложения): приложение, картинки и видео хранятся в телефоне и открываются без интернета. Только на своём сайте */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(function(){});
- navigator.serviceWorker.ready.then(function(r){setTimeout(function(){var u={},k;for(k in D.PICS)u['ex/'+(D.PICS[k]<10?'0':'')+D.PICS[k]+'.jpg']=1;for(k in D.PICSW)u['ex/w'+(D.PICSW[k]<10?'0':'')+D.PICSW[k]+'.jpg']=1;for(k in VID){u['ex/v/'+k+'.mp4']=1;u['ex/v/'+k+'.jpg']=1}
+ navigator.serviceWorker.ready.then(function(r){setTimeout(function(){var u={},k;for(k in D.PICS)u['ex/'+(D.PICS[k]<10?'0':'')+D.PICS[k]+'.jpg']=1;for(k in D.PICSW)u['ex/w'+(D.PICSW[k]<10?'0':'')+D.PICSW[k]+'.jpg']=1;for(k in VID){u['ex/v2/'+k+'.mp4']=1;u['ex/v2/'+k+'.jpg']=1}
   CARDS.concat(OWNPH,CFPH,FBPH,['cards/bp1.jpg','cards/bp2.jpg','cards/bp3.jpg']).forEach(function(x){u[x]=1});var w=r.active||navigator.serviceWorker.controller;if(w)w.postMessage({t:'pre',urls:Object.keys(u).map(function(x){return new URL(x,location.href).href})})},3000)})}}catch(e){}
 /* автообновление: раз в 30 секунд проверяем version.json; новую версию ставим сразу, но не во время тренировки и не пока человек что-то вписывает */
 var lastChk=0;
