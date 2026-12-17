@@ -207,7 +207,7 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 var VID={'01':1,'03':1,'18':1,'21':1,'24':1};function vidOf(p){var m=/^ex\/(\d+)\.jpg$/.exec(p||'');return m&&VID[m[1]]?'ex/v2/'+m[1]:''}
 function pic(n){var w=S.g==='w';var P=w&&D.PICSW[n]?D.PICSW[n]:D.PICS[n];if(!P)return '';var f=(w&&D.PICSW[n]?'w':'')+(P<10?'0':'')+P;return PH3[f]?'ex/v3/'+f+'.jpg':'ex/'+f+'.jpg'}
 /* 17.12.2026: новые фото упражнений (мужские) — ex/v3/NN.jpg */
-var PH3={'01':1,'03':1,'18':1,'21':1,'24':1,'72':1,'52':1,'89':1,'99':1,'05':1,'35':1,'40':1,'69':1,'06':1,'09':1,'10':1,'15':1,'16':1,'23':1,'26':1,'30':1,'31':1,'33':1,'46':1,'63':1,'68':1,'71':1,'92':1,'101':1};
+var PH3={'95':1,'01':1,'03':1,'18':1,'21':1,'24':1,'72':1,'52':1,'89':1,'99':1,'05':1,'35':1,'40':1,'69':1,'06':1,'09':1,'10':1,'15':1,'16':1,'23':1,'26':1,'30':1,'31':1,'33':1,'46':1,'63':1,'68':1,'71':1,'92':1,'101':1};
 var PR={m:[['arn','6 дней · сплит','Тренировка Арни'],['bp','сила · 5 этапов','Жми 180 кг'],['cf','интервалы','CrossFit MMA'],['own','как хочешь','Своя тренировка']],
         w:[['slim','4 дня в зале','Стройное тело'],['wcf','интервалы','CrossFit'],['own','как хочешь','Своя тренировка'],['home','резинки, дома','Тренировка дома']]};
 if(!PR[S.g].some(function(p){return p[0]===S.prog}))S.prog=PR[S.g][0][0];
@@ -507,7 +507,7 @@ document.body.setAttribute('data-gg',S.g==='w'?'w':'m');
 window.addEventListener('ugfoodpaid',function(){if(S.foodWant){S.food=S.foodWant;S.foodWant=null;save()}if(scr==='food'||scr==='plan')render()});
 
 /* ---- без интернета и автообновление (как в рабочем приложении) ---- */
-var BUILD='20261217163000';
+var BUILD='20261217164000';
 /* сервис-воркер (sw.js рабочего приложения): приложение, картинки и видео хранятся в телефоне и открываются без интернета. Только на своём сайте */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(function(){});
  navigator.serviceWorker.ready.then(function(r){setTimeout(function(){var u={},k;for(k in D.PICS)u['ex/'+(D.PICS[k]<10?'0':'')+D.PICS[k]+'.jpg']=1;for(k in D.PICSW)u['ex/w'+(D.PICSW[k]<10?'0':'')+D.PICSW[k]+'.jpg']=1;for(k in VID){u['ex/v2/'+k+'.mp4']=1;u['ex/v2/'+k+'.jpg']=1}for(k in PH3)u['ex/v3/'+k+'.jpg']=1;
