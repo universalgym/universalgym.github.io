@@ -475,7 +475,7 @@ function plan(){var h='<div class="ttl">План</div>';
  h+='<h4>Тема</h4><div class="card"><div class="thm">'+UGTH.map(function(t,i){return '<b class="thc'+((S.th||0)===i?' sel':'')+'" data-a="th" data-v="'+i+'" style="background:'+t[1]+';box-shadow:inset 0 0 0 7px '+t[2]+'" aria-label="'+t[0]+'"></b>'}).join('')+'</div><p class="hint2" style="margin-top:12px">Выбрано: '+UGTH[S.th||0][0]+'</p></div>';   /* 07.12.2026: темы как в UG Card */
  h+='<h4>Подписка</h4><div class="card">'+subInfo()+'</div>';
  h+='<h4>Копия журнала</h4><div class="card"><p class="hint2" style="margin-bottom:12px">Сохрани журнал в файл, чтобы не потерять тренировки при смене телефона. Загрузить можно и файл из нынешнего приложения Universal Gym.</p><div class="two"><b class="go ghost" data-a="bkS">Сохранить файл</b><b class="go ghost" data-a="bkL">Загрузить файл</b></div><div class="bkm" id="bkm"></div><input type="file" id="bkf" accept=".json,application/json" hidden></div>';
- h+='<div class="card lst">'+li('blog',null,'Блогерам и партнёрам','')+'</div>';
+ /* 19.12.2026: «Блогерам и партнёрам» убрано — больше не нужно */
  h+='<div class="card lst">'+li('share',null,'Поделиться приложением','')+li('reset',null,'Очистить журнал и настройки','')+'</div>';
  return h+'<p class="ver"><a href="info.html">О сервисе</a> · <a href="oferta.html">Оферта</a> · <a href="privacy.html">Политика</a></p><p class="ver">Universal Gym · версия '+window.UG_VER+'</p>'}
 function psheet(){var e=$('#sheet');e.innerHTML='<div class="sh"><div class="row"><b>Программа</b><span>'+(S.g==='w'?'Woman':'Men')+'</span></div>'+PR[S.g].map(function(p){return '<div class="pso'+(p[0]===S.prog?' on':'')+'" data-a="pick" data-v="'+p[0]+'"><b>'+p[2]+'</b><span>'+p[1]+'</span></div>'}).join('')+'<b class="x" data-a="sx">Закрыть</b></div>';e.classList.add('on')}
@@ -514,7 +514,7 @@ window.addEventListener('ugfoodpaid',function(){if(S.foodWant){S.food=S.foodWant
 
 /* ---- без интернета и автообновление (как в рабочем приложении) ---- */
 function ugVid(){if(document.getElementById('ugv'))return;var d=document.createElement('div');d.id='ugv';d.innerHTML='<video src="ugcard-video.mp4" poster="ugcard-video.jpg" playsinline webkit-playsinline autoplay preload="auto"></video><b role="button" aria-label="Закрыть">\u00d7</b>';document.body.appendChild(d);var v=d.querySelector('video');try{var r=v.play();if(r&&r.catch)r.catch(function(){v.muted=true;v.play()})}catch(e){}function cl(){try{v.pause()}catch(e){}d.remove()}d.querySelector('b').onclick=cl;v.addEventListener('ended',cl)}
-var BUILD='20261219025000';
+var BUILD='20261219031500';
 /* сервис-воркер (sw.js рабочего приложения): приложение, картинки и видео хранятся в телефоне и открываются без интернета. Только на своём сайте */
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(function(){});
  navigator.serviceWorker.ready.then(function(r){setTimeout(function(){var u={},k;for(k in D.PICS)u['ex/'+(D.PICS[k]<10?'0':'')+D.PICS[k]+'.jpg']=1;for(k in D.PICSW)u['ex/w'+(D.PICSW[k]<10?'0':'')+D.PICSW[k]+'.jpg']=1;for(k in VID){u['ex/v2/'+k+'.mp4']=1;u['ex/v2/'+k+'.jpg']=1}for(k in PH4)u['ex/v4/'+k+'.jpg']=1;
